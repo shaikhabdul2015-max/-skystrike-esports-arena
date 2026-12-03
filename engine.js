@@ -1,4 +1,22 @@
 
+const C9_SIG = {
+  "KSante": "Thanatos Signature (78% Pro WR)",
+  "Rumble": "Thanatos Comfort Carry",
+  "Vi": "Blaber Signature Engage (81% WR)",
+  "Sejuani": "Blaber Jungle Control",
+  "Maokai": "Blaber / Vulcan Flex",
+  "LeeSin": "Blaber Aggressive Early",
+  "Azir": "Jojopyun Mid Control",
+  "Sylas": "Jojopyun Playmaker",
+  "Orianna": "Jojopyun Zone Mage",
+  "Jinx": "Berserker Hyper-Carry (84% WR)",
+  "Kaisa": "Berserker Signature Dive",
+  "Ezreal": "Berserker Weakside Carry",
+  "Nautilus": "Vulcan Signature Engage",
+  "Rakan": "Vulcan Playmaker (80% WR)",
+  "Leona": "Vulcan Hard Lockdown"
+};
+
 function shareDraft(){
   const payload = btoa(JSON.stringify({g, s, bb, rb, bp, rp, c9Wins, oppWins}));
   const url = window.location.origin + window.location.pathname + "?draft=" + encodeURIComponent(payload);
@@ -264,10 +282,10 @@ function upd(){
   const lk = FL[g], us = [...bb,...rb,...bp,...rp].filter(Boolean);
   document.getElementById("pool").innerHTML = C.filter(x => (rf==="ALL" || x.tags.includes(rf)) && x.n.toLowerCase().includes(q)).map(x => {
     const isFl = lk.includes(x.id), off = isFl || us.includes(x.id);
-    return `<div class="ch ${off?'off':''}" onclick="pick('${x.id}')"><div style="width:38px;height:38px;margin:0 auto 4px;border-radius:6px;background:#0f172a;border:1px solid #00aeff;color:#00aeff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px">${x.n.slice(0,2).toUpperCase()}</div><b>${isFl?'🔒':''}${x.n}</b><br><small style="color:#64748b">${x.w}%</small></div>`;
+    const isSig = C9_SIG[x.id]; return `<div class="ch ${off?'off':''}" style="${isSig?'border-color:#00aeff;box-shadow:0 0 6px rgba(0,174,255,0.25)':''}" onclick="pick('${x.id}')"><div style="width:38px;height:38px;margin:0 auto 4px;border-radius:6px;background:#0f172a;border:1px solid #00aeff;color:#00aeff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px">${x.n.slice(0,2).toUpperCase()}</div><b>${isFl?'🔒':''}${x.n}</b><br><small style="color:${isSig?'#00aeff':'#64748b'}">${isSig?'⭐ C9 SIG':x.w+'%'}</small></div>`;
   }).join("");
-  let ws=50, bSt=[2,2,2,2,2], rSt=[2,2,2,2,2], bCnt=0, rCnt=0;
-  bp.filter(Boolean).forEach(id=>{ const c=getCh(id); if(c){ bCnt++; ws+=(c.w-50); bSt[0]+=c.e; bSt[1]+=c.s; bSt[2]+=c.tf; bSt[3]+=c.b; bSt[4]+=c.c; }});
+  let ws=50, bSt=[2,2,2,2,2], rSt=[2,2,2,2,2], bCnt=0, rCnt=0, sigNotes=[];
+  bp.filter(Boolean).forEach(id=>{ const c=getCh(id); if(c){ bCnt++; ws+=(c.w-50); if(C9_SIG[id]){ ws+=1.5; sigNotes.push(C9_SIG[id]); } bSt[0]+=c.e; bSt[1]+=c.s; bSt[2]+=c.tf; bSt[3]+=c.b; bSt[4]+=c.c; }});
   rp.filter(Boolean).forEach(id=>{ const c=getCh(id); if(c){ rCnt++; ws-=(c.w-50); rSt[0]+=c.e; rSt[1]+=c.s; rSt[2]+=c.tf; rSt[3]+=c.b; rSt[4]+=c.c; }});
   if(bCnt>0) bSt=bSt.map(v=>v/bCnt); if(rCnt>0) rSt=rSt.map(v=>v/rCnt);
   drawRadar(bSt,rSt); drawMap(bSt,rSt);
@@ -299,6 +317,6 @@ function upd(){
   const cands = C.filter(x => !lk.includes(x.id) && !us.includes(x.id)).sort((a,b)=>b.w-a.w).slice(0,3);
   document.getElementById("recs").innerHTML = cands.map(c=>`<div class="rc" onclick="pick('${c.id}')"><span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;background:#0f172a;border:1px solid #00aeff;color:#00aeff;font-size:9px;font-weight:bold">${c.n.slice(0,2).toUpperCase()}</span><div><b style="color:var(--green)">${c.n} • ${c.w}%</b><br><small style="color:#94a3b8">${c.tags.join("/")} Meta Priority</small></div></div>`).join("");
   const style = bSt[2]>bSt[0] ? "5v5 Objective Teamfight" : "Early Skirmish & Tempo";
-  document.getElementById("gameplan").innerHTML = `<b>📋 AI MATCH GAMEPLAN (GAME ${g} | PATCH ${PATCH}):</b><br>• <b>Win Condition:</b> ${style}<br>• <b>Fearless Locked:</b> ${lk.length} Champions<br>• <b>Active Pool:</b> ${C.length} Official Riot Champions`;
+  const sigTxt = sigNotes.length ? `<br>• <span style="color:#00aeff"><b>⭐ C9 Roster Synergy:</b> ${sigNotes.join(" • ")}</span>` : ""; document.getElementById("gameplan").innerHTML = `<b>📋 AI MATCH GAMEPLAN (GAME ${g} | PATCH ${PATCH}):</b><br>• <b>Win Condition:</b> ${style}<br>• <b>Fearless Locked:</b> ${lk.length} Champions | <b>Pool:</b> ${C.length}${sigTxt}`;
 }
 initRiotAPI().catch(console.error);
