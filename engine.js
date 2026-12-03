@@ -265,6 +265,7 @@ function drawMap(bSt, rSt){
   const lead = bSt[0] >= rSt[0];
   ctx.beginPath(); ctx.arc(58,62,11,0,Math.PI*2); ctx.fillStyle=lead?"rgba(0,174,255,0.5)":"rgba(255,59,92,0.4)"; ctx.fill();
   ctx.fillStyle="#fff"; ctx.font="bold 7px sans-serif"; ctx.textAlign="center"; ctx.fillText("BARON",58,64);
+  ctx.beginPath(); ctx.arc(72,76,7,0,Math.PI*2); ctx.fillStyle="rgba(168,85,247,0.6)"; ctx.fill(); ctx.fillStyle="#fff"; ctx.font="bold 6px sans-serif"; ctx.fillText("GRUBS",72,78);
   ctx.beginPath(); ctx.arc(122,118,11,0,Math.PI*2); ctx.fillStyle=bSt[2]>=rSt[2]?"rgba(0,230,118,0.5)":"rgba(255,59,92,0.4)"; ctx.fill();
   ctx.fillText("DRAGON",122,120);
   ctx.strokeStyle="#00e676"; ctx.lineWidth=2; ctx.setLineDash([4,3]); ctx.beginPath();

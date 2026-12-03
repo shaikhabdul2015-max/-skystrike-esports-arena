@@ -178,6 +178,9 @@ function runSim(){
   document.getElementById("sim-drag").innerText = Math.min(82,Math.max(22,Math.round(wr+4))) + "%";
   document.getElementById("sim-baron").innerText = Math.min(80,Math.max(20,Math.round(wr+2))) + "%";
   document.getElementById("sim-mvp").innerText = mvp;
+  var souls = ["INFERNAL (+AD/AP)", "MOUNTAIN (+SHIELD)", "OCEAN (+REGEN)", "CLOUD (+HASTE)"];
+  document.getElementById("sim-soul").innerText = souls[Math.floor(Math.random()*souls.length)];
+  document.getElementById("sim-combo").innerText = Math.min(98, Math.max(55, Math.round(wr + 28))) + "%";
   var msg = "10,000 simulations complete: Cloud9 projected " + (gold>=0?"+"+gold:gold) + "g at 15m with " + mvp + " as MVP.";
   document.getElementById("pbp-ticker").innerText = gold>=0 ? "🎙️ 24:15 - C9 ENGAGES AT DRAGON PIT! CLEAN 4-FOR-1 ACE FOR CLOUD9!" : "🎙️ 24:15 - ENEMY FLANKS BACKLINE! C9 RETREATS TO DEFEND MID.";
   speak(msg); playTone(780,0.25); animateFight(gold>=0);

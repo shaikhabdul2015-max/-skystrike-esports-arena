@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>C9 DraftMind AI V7 | Riot Data Dragon + Gemini War-Room</title>
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="stylesheet" href="style.css?v=35">
 </head>
 <body>
 <header>
-  <div class="brand">C9 DRAFTMIND <span>AI V13</span><span class="badge" id="patch-badge">CONNECTING RIOT API...</span></div>
+  <div class="brand">C9 DRAFTMIND <span>AI V14</span><span class="badge" id="patch-badge">CONNECTING RIOT API...</span></div>
   <div>
     <button type="button" class="g-btn active" id="g1" onclick="setG(1)">GAME 1</button>
     <button type="button" class="g-btn" id="g2" onclick="setG(2)">GAME 2 (FEARLESS)</button>
@@ -115,6 +115,8 @@
             <div class="sim-card"><small>DRAGON CONTROL</small><b id="sim-drag">50%</b></div>
             <div class="sim-card"><small>BARON ODDS</small><b id="sim-baron">50%</b></div>
             <div class="sim-card"><small>PREDICTED MVP</small><b id="sim-mvp" style="color:var(--c9)">TBD</b></div>
+            <div class="sim-card"><small>DRAGON SOUL</small><b id="sim-soul" style="color:#f59e0b">INFERNAL</b></div>
+            <div class="sim-card"><small>COMBO CHAIN</small><b id="sim-combo" style="color:#a855f7">75%</b></div>
           </div>
           <div class="ticker" id="pbp-ticker">🎙️ BROADCAST FEED: Ready for 5v5 simulation...</div>
         </div>
@@ -147,7 +149,7 @@
     <div class="bans" id="rb"></div><div id="rp"></div>
   </div>
 </div>
-<script src="engine.js?v=34"></script>
-<script src="ai.js?v=34"></script>
+<script src="engine.js?v=35"></script>
+<script src="ai.js?v=35"></script>
 </body>
 </html>
