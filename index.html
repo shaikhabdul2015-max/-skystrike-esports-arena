@@ -54,11 +54,21 @@ header{background:linear-gradient(90deg,#050b1a,#0d1e3d,#050b1a);border-bottom:2
 .sim-card{background:var(--card);border:1px solid var(--border);padding:7px;border-radius:5px;text-align:center}
 .sim-card small{display:block;font-size:0.6rem;color:#64748b}
 .sim-card b{font-size:0.85rem;color:var(--green)}
+
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px}
+.chip{background:rgba(168,85,247,0.18);border:1px solid var(--purple);color:#e9d5ff;padding:4px 8px;border-radius:12px;font-size:0.68rem;font-weight:bold;cursor:pointer}
+.chip:active{background:var(--purple);color:#fff}
+.lanes-box{margin-top:10px;background:#060b16;border:1px solid var(--border);border-radius:6px;padding:9px}
+.lane-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:0.7rem}
+.lane-lbl{width:35px;font-weight:bold;color:#94a3b8}
+.lane-bar-bg{flex:1;height:6px;background:var(--red);border-radius:3px;overflow:hidden}
+.lane-bar-fill{height:100%;background:var(--c9);width:50%;transition:0.3s}
+.lane-val{width:42px;text-align:right;font-weight:bold;color:var(--green)}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">C9 DRAFTMIND <span>AI V4</span><span class="mm-badge">MULTIMODAL</span></div>
+  <div class="brand">C9 DRAFTMIND <span>AI V5</span><span class="mm-badge">MULTIMODAL</span></div>
   <div>
     <button type="button" class="g-btn active" id="g1" onclick="setG(1)">GAME 1</button>
     <button type="button" class="g-btn" id="g2" onclick="setG(2)">GAME 2 (FEARLESS)</button>
@@ -111,6 +121,10 @@ header{background:linear-gradient(90deg,#050b1a,#0d1e3d,#050b1a);border-bottom:2
         <canvas id="radar" width="170" height="170"></canvas>
         <div class="plan-box" id="gameplan"><b>📋 AI MATCH GAMEPLAN:</b><br>Draft or scan a screenshot to generate macro strategy.</div>
       </div>
+      <div class="lanes-box">
+        <div style="font-size:0.68rem;color:var(--c9);font-weight:bold;margin-bottom:6px">📊 LANE-BY-LANE MATCHUP TELEMETRY</div>
+        <div id="lanes-list"></div>
+      </div>
       <div class="tac-grid">
         <div style="text-align:center">
           <div style="font-size:0.65rem;color:var(--c9);font-weight:bold;margin-bottom:4px">🗺️ LIVE RIFT TACTICAL MAP</div>
@@ -131,6 +145,12 @@ header{background:linear-gradient(90deg,#050b1a,#0d1e3d,#050b1a);border-bottom:2
         </div>
       </div>
       <div class="chat-box">
+        <div class="chips">
+          <button type="button" class="chip" onclick="askCoach('counter')">🎯 Best Counter?</button>
+          <button type="button" class="chip" onclick="askCoach('win plan')">🐉 Objective Plan?</button>
+          <button type="button" class="chip" onclick="askCoach('threat')">⚠️ Biggest Threat?</button>
+          <button type="button" class="chip" onclick="askCoach('weakness')">🛡️ Team Weakness?</button>
+        </div>
         <div class="chat-log" id="chat-log">💬 <b>AI Coach:</b> Ask me anything (e.g. "How to counter enemy?", "Win condition?", or use 🎙️ Voice Cmd).</div>
         <div class="chat-in-row">
           <input class="chat-in" id="chat-in" placeholder="Ask AI Coach (e.g. counter Jinx, win condition)..." onkeydown="if(event.key==='Enter')askCoach()">
@@ -186,7 +206,7 @@ function askCoach(cq){
     } else {
       ans = "Mention or draft an enemy champion (e.g. counter Jinx) so I can calculate direct counters.";
     }
-  } else if(ql.indexOf("win") !== -1 || ql.indexOf("plan") !== -1){
+  } else if(ql.indexOf("threat") !== -1){ ans = en.length ? ("Primary enemy carry threat is <b>" + en[0] + "</b>. Save hard CC and exhaust for their engage window.") : "Enemy side has not locked a primary carry yet."; } else if(ql.indexOf("weakness") !== -1){ ans = bSt[4] < 6 ? "<b>Low Crowd Control Alert:</b> Draft Nautilus, Maokai, or Leona to lock down enemy carries." : "Composition has strong CC and balanced damage profile."; } else if(ql.indexOf("win") !== -1 || ql.indexOf("plan") !== -1){
     ans = document.getElementById("gameplan").innerHTML;
   } else {
     var topRec = document.querySelector("#recs .rc b");
@@ -202,7 +222,7 @@ function auto(){if(s>=O.length)return;const lk=FL[g],us=[...bb,...rb,...bp,...rp
 function rst(){s=0;bb=[0,0,0];rb=[0,0,0];bp=[0,0,0,0,0];rp=[0,0,0,0,0];document.getElementById("srch").value="";upd()}
 function drawRadar(bStats,rStats){const cv=document.getElementById("radar"),ctx=cv.getContext("2d"),cx=85,cy=85,rad=58,lbls=["EARLY","SCALE","FIGHT","BURST","CC"];ctx.clearRect(0,0,170,170);ctx.strokeStyle="#1d2c4a";for(let lv=1;lv<=3;lv++){ctx.beginPath();for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2,r=rad*(lv/3);ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}ctx.closePath();ctx.stroke()}ctx.fillStyle="#94a3b8";ctx.font="bold 9px sans-serif";ctx.textAlign="center";for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;ctx.fillText(lbls[i],cx+(rad+15)*Math.cos(a),cy+(rad+13)*Math.sin(a)+3)}function poly(st,col,fill){ctx.beginPath();for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2,r=rad*Math.min(1,st[i]/10);ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}ctx.closePath();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=fill;ctx.fill()}poly(bStats,"#00aeff","rgba(0,174,255,0.28)");poly(rStats,"#ff3b5c","rgba(255,59,92,0.22)")}
 function exportPlan(){const txt=`C9 DRAFTMIND AI V3 REPORT (GAME ${g})\nWin Prob: ${document.getElementById("b-wr").innerText}\nBlue Picks: ${bp.filter(Boolean).join(", ")||"None"}\nRed Picks: ${rp.filter(Boolean).join(", ")||"None"}\n${document.getElementById("gameplan").innerText}`;navigator.clipboard.writeText(txt);alert("Multimodal Scouting Report copied!")}
-function upd(){const cur=O[s]||{},q=document.getElementById("srch").value.toLowerCase();document.getElementById("tl").innerText=s<O.length?cur.l:"DRAFT COMPLETE — WAR-ROOM READY";document.getElementById("bb").innerHTML=bb.map(x=>`<div class="ban ${x?'on':''}">${x||'BAN'}</div>`).join("");document.getElementById("rb").innerHTML=rb.map(x=>`<div class="ban ${x?'on':''}">${x||'BAN'}</div>`).join("");document.getElementById("bp").innerHTML=R.map((r,i)=>`<div class="slot ${cur.t==='B'&&cur.y==='pick'&&cur.i===i?'now':''}"><span>${r}</span><b>${bp[i]||'---'}</b></div>`).join("");document.getElementById("rp").innerHTML=R.map((r,i)=>`<div class="slot ${cur.t==='R'&&cur.y==='pick'&&cur.i===i?'now':''}"><span>${r}</span><b>${rp[i]||'---'}</b></div>`).join("");const lk=FL[g],us=[...bb,...rb,...bp,...rp].filter(Boolean);document.getElementById("pool").innerHTML=C.filter(x=>(rf==="ALL"||x.r===rf)&&x.n.toLowerCase().includes(q)).map(x=>{const off=lk.includes(x.n)||us.includes(x.n);return`<div class="ch ${off?'off':''}" onclick="pick('${x.n}')"><b>${lk.includes(x.n)?'🔒':''}${x.n}</b><br><small style="color:#64748b">${x.r} ${x.w}%</small></div>`}).join("");let ws=50,bSt=[2,2,2,2,2],rSt=[2,2,2,2,2],bCnt=0,rCnt=0;const en=rp.filter(Boolean);bp.filter(Boolean).forEach(n=>{const c=C.find(x=>x.n===n);if(c){bCnt++;ws+=(c.w-50);bSt[0]+=c.e;bSt[1]+=c.s;bSt[2]+=c.tf;bSt[3]+=c.b;bSt[4]+=c.c;c.x.forEach(e=>{if(en.includes(e))ws+=2})}});rp.filter(Boolean).forEach(n=>{const c=C.find(x=>x.n===n);if(c){rCnt++;ws-=(c.w-50);rSt[0]+=c.e;rSt[1]+=c.s;rSt[2]+=c.tf;rSt[3]+=c.b;rSt[4]+=c.c}});if(bCnt>0)bSt=bSt.map(v=>v/bCnt);if(rCnt>0)rSt=rSt.map(v=>v/rCnt);drawRadar(bSt,rSt);drawMap(bSt,rSt);ws=Math.min(74,Math.max(26,ws));document.getElementById("b-wr").innerText="CLOUD9: "+ws.toFixed(1)+"%";document.getElementById("r-wr").innerText="OPPONENT: "+(100-ws).toFixed(1)+"%";document.getElementById("bar").style.width=ws+"%";const tr=cur.y==="pick"?R[cur.i]:"MID";let cd=C.filter(x=>!lk.includes(x.n)&&!us.includes(x.n)&&(cur.y==="ban"||x.r===tr));if(!cd.length)cd=C.filter(x=>!lk.includes(x.n)&&!us.includes(x.n));document.getElementById("recs").innerHTML=cd.slice(0,3).map(c=>{const isCnt=c.x.some(e=>en.includes(e));return`<div class="rc" onclick="pick('${c.n}')"><b style="color:var(--green)">${c.n} (${c.r}) • ${c.w}%</b><br><small style="color:#94a3b8">${isCnt?'🔥 Direct Counter Advantage':'⚡ High Synergy & Meta Priority'}</small></div>`}).join("");const style=bSt[2]>bSt[0]?"5v5 Objective Teamfight":"Early Skirmish & Snowball";const focus=bSt[1]>=7?"Play for Soul & Late Baron":"Force Early Voidgrubs & Herald";document.getElementById("gameplan").innerHTML=`<b>📋 AI MATCH GAMEPLAN (GAME ${g}):</b><br>• <b>Win Condition:</b> ${style}<br>• <b>Macro Priority:</b> ${focus}<br>• <b>Fearless Locked:</b> ${lk.length} Champions<br>• <b>Threat Alert:</b> ${en.length?("Track "+en[0]+" cooldowns"):"Awaiting enemy picks"}`}
+function upd(){const cur=O[s]||{},q=document.getElementById("srch").value.toLowerCase();document.getElementById("tl").innerText=s<O.length?cur.l:"DRAFT COMPLETE — WAR-ROOM READY";document.getElementById("bb").innerHTML=bb.map(x=>`<div class="ban ${x?'on':''}">${x||'BAN'}</div>`).join("");document.getElementById("rb").innerHTML=rb.map(x=>`<div class="ban ${x?'on':''}">${x||'BAN'}</div>`).join("");document.getElementById("bp").innerHTML=R.map((r,i)=>`<div class="slot ${cur.t==='B'&&cur.y==='pick'&&cur.i===i?'now':''}"><span>${r}</span><b>${bp[i]||'---'}</b></div>`).join("");document.getElementById("rp").innerHTML=R.map((r,i)=>`<div class="slot ${cur.t==='R'&&cur.y==='pick'&&cur.i===i?'now':''}"><span>${r}</span><b>${rp[i]||'---'}</b></div>`).join("");const lk=FL[g],us=[...bb,...rb,...bp,...rp].filter(Boolean);document.getElementById("pool").innerHTML=C.filter(x=>(rf==="ALL"||x.r===rf)&&x.n.toLowerCase().includes(q)).map(x=>{const off=lk.includes(x.n)||us.includes(x.n);return`<div class="ch ${off?'off':''}" onclick="pick('${x.n}')"><b>${lk.includes(x.n)?'🔒':''}${x.n}</b><br><small style="color:#64748b">${x.r} ${x.w}%</small></div>`}).join("");let ws=50,bSt=[2,2,2,2,2],rSt=[2,2,2,2,2],bCnt=0,rCnt=0;const en=rp.filter(Boolean);bp.filter(Boolean).forEach(n=>{const c=C.find(x=>x.n===n);if(c){bCnt++;ws+=(c.w-50);bSt[0]+=c.e;bSt[1]+=c.s;bSt[2]+=c.tf;bSt[3]+=c.b;bSt[4]+=c.c;c.x.forEach(e=>{if(en.includes(e))ws+=2})}});rp.filter(Boolean).forEach(n=>{const c=C.find(x=>x.n===n);if(c){rCnt++;ws-=(c.w-50);rSt[0]+=c.e;rSt[1]+=c.s;rSt[2]+=c.tf;rSt[3]+=c.b;rSt[4]+=c.c}});if(bCnt>0)bSt=bSt.map(v=>v/bCnt);if(rCnt>0)rSt=rSt.map(v=>v/rCnt);drawRadar(bSt,rSt);drawMap(bSt,rSt);updLanes();ws=Math.min(74,Math.max(26,ws));document.getElementById("b-wr").innerText="CLOUD9: "+ws.toFixed(1)+"%";document.getElementById("r-wr").innerText="OPPONENT: "+(100-ws).toFixed(1)+"%";document.getElementById("bar").style.width=ws+"%";const tr=cur.y==="pick"?R[cur.i]:"MID";let cd=C.filter(x=>!lk.includes(x.n)&&!us.includes(x.n)&&(cur.y==="ban"||x.r===tr));if(!cd.length)cd=C.filter(x=>!lk.includes(x.n)&&!us.includes(x.n));document.getElementById("recs").innerHTML=cd.slice(0,3).map(c=>{const isCnt=c.x.some(e=>en.includes(e));return`<div class="rc" onclick="pick('${c.n}')"><b style="color:var(--green)">${c.n} (${c.r}) • ${c.w}%</b><br><small style="color:#94a3b8">${isCnt?'🔥 Direct Counter Advantage':'⚡ High Synergy & Meta Priority'}</small></div>`}).join("");const style=bSt[2]>bSt[0]?"5v5 Objective Teamfight":"Early Skirmish & Snowball";const focus=bSt[1]>=7?"Play for Soul & Late Baron":"Force Early Voidgrubs & Herald";document.getElementById("gameplan").innerHTML=`<b>📋 AI MATCH GAMEPLAN (GAME ${g}):</b><br>• <b>Win Condition:</b> ${style}<br>• <b>Macro Priority:</b> ${focus}<br>• <b>Fearless Locked:</b> ${lk.length} Champions<br>• <b>Threat Alert:</b> ${en.length?("Track "+en[0]+" cooldowns"):"Awaiting enemy picks"}`}
 
 function drawMap(bSt, rSt){
   var cv = document.getElementById("riftMap");
@@ -248,6 +268,25 @@ function runSim(){
   var msg = "10,000 simulations complete: Cloud9 projected " + (gold>=0?"+"+gold:gold) + "g at 15m with " + mvp + " as primary carry.";
   document.getElementById("sim-note").innerHTML = "⚡ " + msg;
   speak(msg);
+}
+
+
+function updLanes(){
+  var el = document.getElementById("lanes-list");
+  if(!el) return;
+  el.innerHTML = R.map(function(role, idx){
+    var bCh = C.find(function(x){ return x.n === bp[idx]; });
+    var rCh = C.find(function(x){ return x.n === rp[idx]; });
+    var diff = 0;
+    if(bCh) diff += (bCh.w - 50) * 1.4;
+    if(rCh) diff -= (rCh.w - 50) * 1.4;
+    if(bCh && rCh && bCh.x.indexOf(rCh.n) !== -1) diff += 3.2;
+    if(rCh && bCh && rCh.x.indexOf(bCh.n) !== -1) diff -= 3.2;
+    var pct = Math.min(80, Math.max(20, Math.round(50 + diff * 3)));
+    var sign = diff >= 0 ? "+" : "";
+    var col = diff >= 0 ? "#00e676" : "#ff3b5c";
+    return '<div class="lane-row"><span class="lane-lbl">' + role + '</span><div class="lane-bar-bg"><div class="lane-bar-fill" style="width:' + pct + '%"></div></div><span class="lane-val" style="color:' + col + '">' + sign + diff.toFixed(1) + '%</span></div>';
+  }).join("");
 }
 
 upd();
