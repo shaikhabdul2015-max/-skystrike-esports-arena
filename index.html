@@ -64,11 +64,15 @@ header{background:linear-gradient(90deg,#050b1a,#0d1e3d,#050b1a);border-bottom:2
 .lane-bar-bg{flex:1;height:6px;background:var(--red);border-radius:3px;overflow:hidden}
 .lane-bar-fill{height:100%;background:var(--c9);width:50%;transition:0.3s}
 .lane-val{width:42px;text-align:right;font-weight:bold;color:var(--green)}
+
+.scout-bar{background:#060c1a;padding:6px 14px;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:0.72rem}
+.scout-sel{background:var(--card);color:#fff;border:1px solid var(--c9);padding:4px 8px;border-radius:4px;font-size:0.72rem;font-weight:bold;outline:none}
+.ticker{margin-top:6px;background:#040812;border-left:3px solid var(--gold);padding:5px 8px;font-size:0.7rem;color:#fde68a;font-family:monospace;min-height:24px}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">C9 DRAFTMIND <span>AI V5</span><span class="mm-badge">MULTIMODAL</span></div>
+  <div class="brand">C9 DRAFTMIND <span>AI V6</span><span class="mm-badge">MULTIMODAL</span></div>
   <div>
     <button type="button" class="g-btn active" id="g1" onclick="setG(1)">GAME 1</button>
     <button type="button" class="g-btn" id="g2" onclick="setG(2)">GAME 2 (FEARLESS)</button>
@@ -80,6 +84,16 @@ header{background:linear-gradient(90deg,#050b1a,#0d1e3d,#050b1a);border-bottom:2
   <button type="button" class="mm-btn" onclick="speakBrief()">🔊 VOICE BRIEF</button>
   <button type="button" class="mm-btn" onclick="document.getElementById('img-in').click()">📸 SCAN SCREENSHOT</button>
   <input type="file" id="img-in" accept="image/*" style="display:none" onchange="scanImage(this)">
+</div>
+<div class="scout-bar">
+  <span style="color:#94a3b8;font-weight:bold">🎯 OPPONENT SCOUTING PROFILE:</span>
+  <select class="scout-sel" id="opp-team" onchange="changeOpp()">
+    <option value="META">Standard Pro Meta</option>
+    <option value="T1">T1 (Faker Macro & Tempo)</option>
+    <option value="GENG">Gen.G (Late-Game Scaling)</option>
+    <option value="G2">G2 Esports (Hyper-Aggro Flex)</option>
+  </select>
+  <button type="button" class="g-btn" id="sfx-btn" onclick="toggleSfx()">🔊 SFX: ON</button>
 </div>
 <div class="winbar">
   <div class="w-lbl"><span style="color:var(--c9)" id="b-wr">CLOUD9: 50.0%</span><span>LIVE COMP WIN PROBABILITY</span><span style="color:var(--red)" id="r-wr">OPPONENT: 50.0%</span></div>
@@ -141,7 +155,8 @@ header{background:linear-gradient(90deg,#050b1a,#0d1e3d,#050b1a);border-bottom:2
             <div class="sim-card"><small>BARON ODDS</small><b id="sim-baron">50%</b></div>
             <div class="sim-card"><small>PREDICTED MVP</small><b id="sim-mvp" style="color:var(--c9)">TBD</b></div>
           </div>
-          <div id="sim-note" style="font-size:0.7rem;color:#94a3b8">Click <b>▶ SIMULATE</b> to run 10,000 match iterations on current draft.</div>
+          <div id="sim-note" style="font-size:0.7rem;color:#94a3b8">Click <b>▶ SIMULATE</b> to watch live 5v5 animated teamfight & macro replay.</div>
+          <div class="ticker" id="pbp-ticker">🎙️ BROADCAST FEED: Awaiting draft lock for live simulation...</div>
         </div>
       </div>
       <div class="chat-box">
@@ -267,7 +282,7 @@ function runSim(){
   document.getElementById("sim-mvp").innerText = mvp;
   var msg = "10,000 simulations complete: Cloud9 projected " + (gold>=0?"+"+gold:gold) + "g at 15m with " + mvp + " as primary carry.";
   document.getElementById("sim-note").innerHTML = "⚡ " + msg;
-  speak(msg);
+  speak(msg); playTone(780,0.25); animateFight(gold>=0); document.getElementById('pbp-ticker').innerText = gold>=0 ? '🎙️ 24:15 - C9 ENGAGES AT DRAGON PIT! CLEAN 4-FOR-1 ACE FOR CLOUD9!' : '🎙️ 24:15 - ENEMY FLANKS BACKLINE! C9 RETREATS TO DEFEND MID TOWER.';
 }
 
 
@@ -287,6 +302,53 @@ function updLanes(){
     var col = diff >= 0 ? "#00e676" : "#ff3b5c";
     return '<div class="lane-row"><span class="lane-lbl">' + role + '</span><div class="lane-bar-bg"><div class="lane-bar-fill" style="width:' + pct + '%"></div></div><span class="lane-val" style="color:' + col + '">' + sign + diff.toFixed(1) + '%</span></div>';
   }).join("");
+}
+
+
+var sfxOn = true, animId = null;
+function toggleSfx(){ sfxOn = !sfxOn; document.getElementById("sfx-btn").innerText = sfxOn ? "🔊 SFX: ON" : "🔇 SFX: OFF"; }
+function playTone(freq, dur){
+  if(!sfxOn) return;
+  try{
+    var ac = new (window.AudioContext || window.webkitAudioContext)();
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = "triangle"; o.frequency.setValueAtTime(freq, ac.currentTime);
+    g.gain.setValueAtTime(0.08, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+    o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + dur);
+  }catch(e){}
+}
+function changeOpp(){
+  var t = document.getElementById("opp-team").value;
+  var msg = t==="T1" ? "Scouting T1: Prioritize mid-lane wave control & early Voidgrubs." : (t==="GENG" ? "Scouting Gen.G: Draft heavy early dive to punish scaling carries." : (t==="G2" ? "Scouting G2: Beware flex picks; lock reliable point-and-click CC." : "Standard Meta profile active."));
+  document.getElementById("chat-log").innerHTML = "🎯 <b>Scout Intel:</b> " + msg;
+  playTone(620, 0.12);
+}
+function animateFight(blueWins){
+  if(animId) cancelAnimationFrame(animId);
+  var cv = document.getElementById("riftMap"), ctx = cv.getContext("2d");
+  var blues = [{x:25,y:155,tx:115,ty:115},{x:25,y:140,tx:110,ty:122},{x:35,y:150,tx:122,ty:110},{x:40,y:155,tx:118,ty:125},{x:22,y:130,tx:108,ty:114}];
+  var reds = [{x:155,y:25,tx:128,ty:112},{x:145,y:25,tx:132,ty:120},{x:155,y:38,tx:125,ty:105},{x:140,y:32,tx:135,ty:115},{x:150,y:45,tx:120,ty:108}];
+  var frame = 0;
+  function stepAnim(){
+    frame++;
+    drawMap([6,6,6,6,6],[5,5,5,5,5]);
+    blues.forEach(function(u){
+      u.x += (u.tx - u.x)*0.05; u.y += (u.ty - u.y)*0.05;
+      ctx.beginPath(); ctx.arc(u.x, u.y, 4.5, 0, Math.PI*2); ctx.fillStyle="#00aeff"; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=1; ctx.stroke();
+    });
+    reds.forEach(function(u, idx){
+      if(blueWins && frame > 55 && idx < 4) return;
+      if(!blueWins && frame > 55 && idx === 0) return;
+      u.x += (u.tx - u.x)*0.05; u.y += (u.ty - u.y)*0.05;
+      ctx.beginPath(); ctx.arc(u.x, u.y, 4.5, 0, Math.PI*2); ctx.fillStyle="#ff3b5c"; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=1; ctx.stroke();
+    });
+    if(frame > 30 && frame < 75 && frame % 4 === 0){
+      ctx.strokeStyle = frame % 8 === 0 ? "#00e676" : "#f5b041"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(116,116); ctx.lineTo(128,112); ctx.stroke();
+    }
+    if(frame < 85) animId = requestAnimationFrame(stepAnim);
+  }
+  stepAnim();
 }
 
 upd();
