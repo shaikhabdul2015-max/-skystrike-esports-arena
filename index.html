@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>C9 DraftMind AI V7 | Riot Data Dragon + Gemini War-Room</title>
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
 <header>
-  <div class="brand">C9 DRAFTMIND <span>AI V11</span><span class="badge" id="patch-badge">CONNECTING RIOT API...</span></div>
+  <div class="brand">C9 DRAFTMIND <span>AI V12</span><span class="badge" id="patch-badge">CONNECTING RIOT API...</span></div>
   <div>
     <button type="button" class="g-btn active" id="g1" onclick="setG(1)">GAME 1</button>
     <button type="button" class="g-btn" id="g2" onclick="setG(2)">GAME 2 (FEARLESS)</button>
@@ -56,7 +56,9 @@
         <button type="button" class="btn" onclick="auto()">⚡ AI AUTO</button>
         <button type="button" class="btn" style="background:#f59e0b;color:#000" onclick="undoPick()">↩ UNDO</button>
         <button type="button" class="btn" style="background:#10b981;color:#000" onclick="exportPlan()">📋 COPY</button>
-        <button type="button" class="btn" style="background:#38bdf8;color:#000" onclick="printDossier()">🖨️ PDF SHEET</button>
+        <button type="button" class="btn" style="background:#38bdf8;color:#000" onclick="printDossier()">🖨️ PDF</button>
+        <button type="button" class="btn" style="background:#a855f7;color:#fff" onclick="shareDraft()">🔗 SHARE URL</button>
+        <button type="button" class="btn" style="background:#f97316;color:#000" onclick="runAutopsy()">🔍 AUTOPSY</button>
         <button type="button" class="btn" style="background:#ef4444;color:#fff" onclick="rst()">RESET</button>
       </div>
     </div>
@@ -143,7 +145,7 @@
     <div class="bans" id="rb"></div><div id="rp"></div>
   </div>
 </div>
-<script src="engine.js?v=31"></script>
-<script src="ai.js?v=31"></script>
+<script src="engine.js?v=32"></script>
+<script src="ai.js?v=32"></script>
 </body>
 </html>

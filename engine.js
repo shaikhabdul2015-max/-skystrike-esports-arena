@@ -1,4 +1,36 @@
 
+function shareDraft(){
+  const payload = btoa(JSON.stringify({g, s, bb, rb, bp, rp, c9Wins, oppWins}));
+  const url = window.location.origin + window.location.pathname + "?draft=" + encodeURIComponent(payload);
+  navigator.clipboard.writeText(url);
+  document.getElementById("chat-log").innerHTML = "🔗 <b>Live Co-Coaching Link Copied!</b> Send this URL to any analyst to load this exact draft state.";
+  if(typeof playTone === "function") playTone(820, 0.14);
+}
+function loadSharedDraft(){
+  try{
+    const p = new URLSearchParams(window.location.search).get("draft");
+    if(!p) return;
+    const d = JSON.parse(atob(decodeURIComponent(p)));
+    g = d.g || 1; s = d.s || 0;
+    bb = d.bb || new Array(3).fill(0); rb = d.rb || new Array(3).fill(0);
+    bp = d.bp || new Array(5).fill(0); rp = d.rp || new Array(5).fill(0);
+    c9Wins = d.c9Wins || 0; oppWins = d.oppWins || 0;
+    document.getElementById("series-score").innerText = "C9 " + c9Wins + " — " + oppWins + " OPP";
+    document.querySelectorAll("header .g-btn").forEach((b,i)=>b.classList.toggle("active",i+1===g));
+  }catch(e){}
+}
+function runAutopsy(){
+  const bList = bp.filter(Boolean).map(getCh).filter(Boolean);
+  const carry = bList.length ? bList.sort((a,b)=>b.b-a.b)[0] : null;
+  const rune = carry ? (carry.tags.includes("Mage") ? "Arcane Comet + Luden's Companion" : (carry.tags.includes("Marksman") ? "Lethal Tempo + Kraken Slayer" : "Conqueror + Trinity Force")) : "Conqueror / Aftershock";
+  const report = carry
+    ? `🔍 <b>AI Draft Autopsy:</b> Primary Win-Condition rests on <b>${carry.n}</b> (${rune}). For next Fearless game, secure early Dragon prio and ban high-CC engage.`
+    : "🔍 <b>AI Draft Autopsy:</b> Draft at least 2 champions first so AI can run deep composition diagnostics.";
+  document.getElementById("chat-log").innerHTML = report;
+  if(typeof speak === "function") speak(report.replace(/<[^>]*>/g, ""));
+  if(typeof playTone === "function") playTone(760, 0.16);
+}
+
 let c9Wins = 0, oppWins = 0, matchHistory = [];
 function recordWin(winner){
   if(winner === "C9") c9Wins++; else oppWins++;
