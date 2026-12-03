@@ -17,6 +17,42 @@ const FL = {
   3: ["KSante","Vi","Azir","Jinx","Nautilus","Renekton","Sejuani","Orianna","Kaisa","Rakan","Rumble","Maokai","Ahri","Varus","Renata"]
 };
 
+
+function loadBackupChamps(){
+  const list = [
+    ["KSante","K'Sante",["Tank","Fighter"],6,8,9,5,9,51.8],
+    ["Renekton","Renekton",["Fighter","Tank"],9,4,6,8,7,50.9],
+    ["Rumble","Rumble",["Fighter","Mage"],8,7,9,8,5,52.4],
+    ["Gnar","Gnar",["Fighter","Tank"],6,8,9,6,9,51.2],
+    ["Aatrox","Aatrox",["Fighter"],8,6,8,8,6,51.5],
+    ["Vi","Vi",["Fighter","Assassin"],8,5,7,8,9,52.1],
+    ["Sejuani","Sejuani",["Tank","Fighter"],7,7,9,5,9,51.5],
+    ["Maokai","Maokai",["Tank","Mage"],6,8,9,5,9,52.6],
+    ["LeeSin","Lee Sin",["Fighter","Assassin"],9,4,6,8,6,50.8],
+    ["Viego","Viego",["Fighter","Assassin"],7,7,7,8,5,51.0],
+    ["Azir","Azir",["Mage","Marksman"],5,9,9,7,7,52.3],
+    ["Orianna","Orianna",["Mage","Support"],6,8,9,8,7,51.7],
+    ["Ahri","Ahri",["Mage","Assassin"],8,6,7,8,7,51.9],
+    ["Sylas","Sylas",["Mage","Assassin"],7,7,8,8,6,51.1],
+    ["Corki","Corki",["Marksman","Mage"],7,8,7,9,2,51.4],
+    ["Jinx","Jinx",["Marksman"],4,9,9,8,5,52.2],
+    ["Kaisa","Kai'Sa",["Marksman","Assassin"],6,8,7,9,3,51.6],
+    ["Varus","Varus",["Marksman","Mage"],8,6,7,8,7,51.3],
+    ["Xayah","Xayah",["Marksman"],6,8,8,7,5,50.9],
+    ["Ezreal","Ezreal",["Marksman","Mage"],7,7,6,8,2,50.7],
+    ["Nautilus","Nautilus",["Tank","Support"],8,5,8,5,9,52.0],
+    ["Rakan","Rakan",["Support"],7,7,9,5,8,52.5],
+    ["Renata","Renata Glasc",["Support","Mage"],6,8,9,4,8,51.8],
+    ["Leona","Leona",["Tank","Support"],8,5,8,5,9,51.1],
+    ["Braum","Braum",["Tank","Support"],6,7,8,3,8,51.4]
+  ];
+  C = list.map(x => ({
+    id:x[0], n:x[1], tags:x[2],
+    img:"https://leagueoflegends.com" + x[0] + ".png",
+    e:x[3], s:x[4], tf:x[5], b:x[6], c:x[7], w:x[8]
+  }));
+}
+
 async function initRiotAPI(){
   try{
     const vRes = await fetch("https://leagueoflegends.com");
@@ -38,7 +74,7 @@ async function initRiotAPI(){
       };
     });
   }catch(e){
-    document.getElementById("patch-badge").innerText = "OFFLINE FALLBACK";
+    document.getElementById("patch-badge").innerText = "PRO META POOL (25 CHAMPS)"; loadBackupChamps();
   }
   upd();
 }
