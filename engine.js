@@ -48,7 +48,7 @@ function loadBackupChamps(){
   ];
   C = list.map(x => ({
     id:x[0], n:x[1], tags:x[2],
-    img:"https://leagueoflegends.com" + x[0] + ".png",
+    img: makeAvatar(x[1], x[2][0]),
     e:x[3], s:x[4], tf:x[5], b:x[6], c:x[7], w:x[8]
   }));
 }
@@ -66,7 +66,7 @@ async function initRiotAPI(){
       const wr = 48.5 + ((inf.attack + inf.magic + inf.defense) % 5) * 0.85;
       return {
         id: ch.id, n: ch.name, tags: ch.tags,
-        img: `https://leagueoflegends.com{PATCH}/img/champion/${ch.id}.png`,
+        img: makeAvatar(ch.name, ch.tags[0]),
         e: Math.min(10, inf.attack + 2), s: Math.min(10, inf.magic + 3),
         tf: Math.min(10, Math.round((inf.defense + inf.magic)/1.5) + 2),
         b: Math.min(10, Math.max(inf.attack, inf.magic)),
@@ -94,6 +94,14 @@ function auto(){
   if(avail.length) pick(avail[Math.floor(Math.random()*Math.min(15,avail.length))].id);
 }
 function rst(){ s=0; bb=[0,0,0]; rb=[0,0,0]; bp=[0,0,0,0,0]; rp=[0,0,0,0,0]; document.getElementById("srch").value=""; upd(); }
+
+function makeAvatar(name, tag){
+  const col = tag==="Fighter"?"#f59e0b":(tag==="Mage"?"#a855f7":(tag==="Assassin"?"#ef4444":(tag==="Tank"?"#3b82f6":(tag==="Marksman"?"#10b981":"#06b6d4"))));
+  const ini = name.replace(/[^A-Za-z]/g,"").slice(0,2).toUpperCase();
+  const svg = `<svg xmlns='http://w3.org' width='64' height='64'><rect width='64' height='64' rx='10' fill='#0f172a'/><rect x='2' y='2' width='60' height='60' rx='8' fill='none' stroke='${col}' stroke-width='3'/><text x='32' y='39' font-family='sans-serif' font-size='22' font-weight='bold' fill='${col}' text-anchor='middle'>${ini}</text></svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
 function getCh(id){ return C.find(x => x.id === id); }
 function drawRadar(bSt, rSt){
   const cv = document.getElementById("radar"), ctx = cv.getContext("2d"), cx=85, cy=85, rad=58, lbls=["EARLY","SCALE","FIGHT","BURST","CC"];
