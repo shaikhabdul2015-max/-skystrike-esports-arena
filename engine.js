@@ -1,5 +1,5 @@
 let PATCH = "14.23.1", C = [], g = 1, s = 0, rf = "ALL";
-let bb =, rb =, bp =, rp = [0,0,0,0,0];
+let bb = new Array(3).fill(0), rb = new Array(3).fill(0), bp = new Array(5).fill(0), rp = new Array(5).fill(0);
 const R = ["TOP","JGL","MID","ADC","SUP"];
 const O = [
   {t:"B",y:"ban",i:0,l:"BLUE BAN 1"},{t:"R",y:"ban",i:0,l:"RED BAN 1"},
