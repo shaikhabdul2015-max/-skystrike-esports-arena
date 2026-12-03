@@ -8,7 +8,7 @@
 </head>
 <body>
 <header>
-  <div class="brand">C9 DRAFTMIND <span>AI V9</span><span class="badge" id="patch-badge">CONNECTING RIOT API...</span></div>
+  <div class="brand">C9 DRAFTMIND <span>AI V10</span><span class="badge" id="patch-badge">CONNECTING RIOT API...</span></div>
   <div>
     <button type="button" class="g-btn active" id="g1" onclick="setG(1)">GAME 1</button>
     <button type="button" class="g-btn" id="g2" onclick="setG(2)">GAME 2 (FEARLESS)</button>
@@ -24,8 +24,10 @@
     <option value="G2">G2 (Hyper-Aggro)</option>
   </select>
   <button type="button" class="mm-btn" id="mic-btn" onclick="startVoice()">🎙️ VOICE</button>
+  <button type="button" class="mm-btn" id="call-btn" onclick="toggleLiveCall()">📞 LIVE CALL</button>
   <button type="button" class="mm-btn" onclick="speakBrief()">🔊 BRIEF</button>
-  <button type="button" class="mm-btn" onclick="document.getElementById('img-in').click()">📸 SCAN</button>
+  <button type="button" class="mm-btn" onclick="document.getElementById('img-in').click()">📸 UPLOAD</button>
+  <button type="button" class="mm-btn" onclick="toggleCam()">📷 LIVE CAM</button>
   <input type="file" id="img-in" accept="image/*" style="display:none" onchange="scanImage(this)">
   <button type="button" class="g-btn" id="sfx-btn" onclick="toggleSfx()">🔊 SFX: ON</button>
   <button type="button" class="mm-btn" id="stage-btn" onclick="toggleStage()">📺 STAGE VIEW</button>
@@ -105,6 +107,14 @@
           <div class="ticker" id="pbp-ticker">🎙️ BROADCAST FEED: Ready for 5v5 simulation...</div>
         </div>
       </div>
+      <div class="cam-modal" id="cam-box">
+        <div style="font-size:0.68rem;color:var(--c9);font-weight:bold;margin-bottom:5px">📷 LIVE BROADCAST VISION SCANNER</div>
+        <video id="cam-vid" autoplay playsinline></video><br>
+        <div style="margin-top:6px;display:flex;gap:6px;justify-content:center">
+          <button type="button" class="btn" style="background:var(--green);color:#000" onclick="captureCam()">⚡ CAPTURE & ANALYZE</button>
+          <button type="button" class="btn" style="background:var(--red);color:#fff" onclick="toggleCam()">✖ CLOSE</button>
+        </div>
+      </div>
       <div class="chat-box">
         <div class="chips">
           <button type="button" class="chip" onclick="askCoach('counter')">🎯 Best Counter?</button>
@@ -125,7 +135,7 @@
     <div class="bans" id="rb"></div><div id="rp"></div>
   </div>
 </div>
-<script src="engine.js?v=27"></script>
-<script src="ai.js?v=27"></script>
+<script src="engine.js?v=28"></script>
+<script src="ai.js?v=28"></script>
 </body>
 </html>

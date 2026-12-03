@@ -67,3 +67,8 @@ body.stage-mode header { background: linear-gradient(90deg, #001f3f, #00aeff, #3
 .clock-badge{background:#040812;border:1px solid var(--gold);color:var(--gold);padding:4px 8px;border-radius:4px;font-family:monospace;font-size:0.78rem;font-weight:bold;cursor:pointer}
 .clock-badge.urgent{border-color:var(--red);color:var(--red);animation:pulse 0.6s infinite alternate}
 .spike-box{margin-top:10px;background:#060b16;border:1px solid var(--border);border-radius:6px;padding:9px;text-align:center}
+
+.cam-modal{display:none;margin-top:8px;background:#040812;border:1px solid var(--c9);border-radius:6px;padding:8px;text-align:center}
+.cam-modal.open{display:block}
+video{width:100%;max-width:300px;border-radius:6px;border:1px solid var(--purple);background:#000}
+.mm-btn.live-call{background:linear-gradient(135deg,#065f46,#047857);border-color:var(--green);color:#fff;animation:pulse 1s infinite alternate}

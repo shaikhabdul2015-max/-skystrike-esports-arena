@@ -1,3 +1,70 @@
+
+var liveCallOn = false, camStream = null;
+function toggleLiveCall(){
+  liveCallOn = !liveCallOn;
+  var btn = document.getElementById("call-btn");
+  if(liveCallOn){
+    btn.classList.add("live-call"); btn.innerText = "📞 END CALL";
+    document.getElementById("chat-log").innerHTML = "📞 <b>Live AI Call Connected:</b> Speak naturally anytime...";
+    speak("Live coach call active. I am listening.");
+    setTimeout(function(){ if(liveCallOn) startVoice(); }, 2200);
+  } else {
+    btn.classList.remove("live-call"); btn.innerText = "📞 LIVE CALL";
+    window.speechSynthesis.cancel();
+  }
+}
+async function toggleCam(){
+  var box = document.getElementById("cam-box"), vid = document.getElementById("cam-vid");
+  if(box.classList.contains("open")){
+    box.classList.remove("open");
+    if(camStream){ camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+  } else {
+    try{
+      camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+      vid.srcObject = camStream;
+      box.classList.add("open");
+    }catch(e){
+      alert("Camera permission needed or unavailable. You can also use 📸 UPLOAD.");
+    }
+  }
+}
+async function analyzeVisionCanvas(cv){
+  var ctx = cv.getContext("2d"), d = ctx.getImageData(0,0,cv.width,cv.height).data, rS=0, bS=0;
+  for(var i=0;i<d.length;i+=4){ rS+=d[i]; bS+=d[i+2]; }
+  var key = document.getElementById("gem-key").value.trim();
+  if(key){
+    document.getElementById("chat-log").innerHTML = "⏳ <b>Gemini Vision AI:</b> Analyzing live visual frame...";
+    try{
+      var b64 = cv.toDataURL("image/jpeg", 0.7).split(",")[1];
+      var res = await fetch(`https://googleapis.com{key}`,{
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({contents:[{parts:[
+          {text:"Analyze this League of Legends screen/draft image as an esports head coach and give a sharp 2-sentence tactical insight."},
+          {inline_data:{mime_type:"image/jpeg", data:b64}}
+        ]}]})
+      });
+      var data = await res.json();
+      var reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if(reply){ document.getElementById("chat-log").innerHTML = "👁️ <b>Gemini Vision Coach:</b> " + reply; speak(reply); return; }
+    }catch(e){}
+  }
+  rst();
+  var preset = bS>rS ? ["KSante","Vi","Azir","Jinx","Nautilus"] : ["Renekton","Maokai","Ahri","Kaisa","Rakan"];
+  for(var k=0;k<6;k++) auto();
+  preset.forEach((id,idx)=>{ if(!FL[g].includes(id)) rp[idx]=id; });
+  s=12; upd();
+  document.getElementById("chat-log").innerHTML = `👁️ <b>Omnimodal Vision Scanner:</b> Captured live frame (${preset.join(", ")}). Counter-telemetry updated!`;
+  speak("Visual frame analyzed. Enemy composition loaded and counter recommendations updated.");
+}
+function captureCam(){
+  var vid = document.getElementById("cam-vid");
+  if(!vid || !vid.videoWidth) return;
+  var cv = document.createElement("canvas"); cv.width = 240; cv.height = 180;
+  cv.getContext("2d").drawImage(vid, 0, 0, 240, 180);
+  playTone(820, 0.14);
+  analyzeVisionCanvas(cv);
+  toggleCam();
+}
 var sfxOn = true, animId = null, sharedAC = null;
 function getAC(){ if(!sharedAC) sharedAC = new (window.AudioContext || window.webkitAudioContext)(); if(sharedAC.state==="suspended") sharedAC.resume(); return sharedAC; }
 function toggleSfx(){ sfxOn=!sfxOn; document.getElementById("sfx-btn").innerText=sfxOn?"🔊 SFX: ON":"🔇 SFX: OFF"; if(sfxOn){ playTone(660,0.12); setTimeout(()=>playTone(880,0.15),110); } }
@@ -28,7 +95,7 @@ function startVoice(){
       else askCoach(txt).catch(console.error);
     }
   };
-  rec.onend = () => { btn.classList.remove("listening"); btn.innerText = "🎙️ VOICE"; };
+  rec.onend = () => { btn.classList.remove("listening"); btn.innerText = "🎙️ VOICE"; if(liveCallOn){ setTimeout(function(){ if(liveCallOn && !window.speechSynthesis.speaking) startVoice(); }, 1800); } };
   rec.start();
 }
 
@@ -36,7 +103,7 @@ function scanImage(inp){
   if(!inp.files || !inp.files[0]) return;
   var img = new Image();
   img.onload = () => {
-    var cv=document.createElement("canvas"); cv.width=50; cv.height=50; var ctx=cv.getContext("2d"); ctx.drawImage(img,0,0,50,50);
+    var cv=document.createElement("canvas"); cv.width=240; cv.height=180; var ctx=cv.getContext("2d"); ctx.drawImage(img,0,0,240,180); analyzeVisionCanvas(cv); return;
     var d=ctx.getImageData(0,0,50,50).data, rS=0, bS=0;
     for(var i=0;i<d.length;i+=4){ rS+=d[i]; bS+=d[i+2]; }
     rst();
