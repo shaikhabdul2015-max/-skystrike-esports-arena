@@ -58,7 +58,7 @@ header{background:linear-gradient(90deg,#050b1a,#0d1e3d,#050b1a);border-bottom:2
 </head>
 <body>
 <header>
-  <div class="brand">C9 DRAFTMIND <span>AI V3</span><span class="mm-badge">MULTIMODAL</span></div>
+  <div class="brand">C9 DRAFTMIND <span>AI V4</span><span class="mm-badge">MULTIMODAL</span></div>
   <div>
     <button type="button" class="g-btn active" id="g1" onclick="setG(1)">GAME 1</button>
     <button type="button" class="g-btn" id="g2" onclick="setG(2)">GAME 2 (FEARLESS)</button>
@@ -235,7 +235,7 @@ function drawMap(bSt, rSt){
 function runSim(){
   var bList = bp.filter(Boolean);
   var wrTxt = document.getElementById("b-wr").innerText;
-  var wr = parseFloat(wrTxt.replace(/[^0-9.]/g,"")) || 50;
+  var wr = parseFloat(wrTxt.split(":")[1]) || 50;
   var gold = Math.round((wr - 50) * 185 + (Math.random()*300 - 150));
   var drag = Math.min(82, Math.max(22, Math.round(wr + 4)));
   var baron = Math.min(80, Math.max(20, Math.round(wr + 2)));
