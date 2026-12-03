@@ -78,7 +78,7 @@ function playTone(freq, dur){ if(!sfxOn) return; try{ var ac=getAC(), o=ac.creat
 
 function changeOpp(){
   var t = document.getElementById("opp-team").value;
-  var msg = t==="T1"?"Scouting T1: Prioritize mid-lane tempo & early Voidgrubs.":(t==="GENG"?"Scouting Gen.G: Draft heavy dive to punish scaling carries.":(t==="G2"?"Scouting G2: Beware flex picks; lock point-and-click CC.":"Standard Pro Meta active."));
+  var msg = t==="T1"?"Scouting T1: TARGET BAN Azir & Orianna! Prioritize mid-lane tempo & early Voidgrubs.":(t==="GENG"?"Scouting Gen.G: TARGET BAN Jinx & K'Sante! Draft heavy dive to punish late scaling.":(t==="G2"?"Scouting G2: TARGET BAN Rakan & Ahri! Lock reliable point-and-click CC against flex picks.":"Standard Pro Meta active — high priority on Maokai & Vi."));
   document.getElementById("chat-log").innerHTML = "🎯 <b>Scout Intel:</b> " + msg; playTone(620,0.12);
 }
 

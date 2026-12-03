@@ -74,3 +74,7 @@ video{width:100%;max-width:300px;border-radius:6px;border:1px solid var(--purple
 .mm-btn.live-call{background:linear-gradient(135deg,#065f46,#047857);border-color:var(--green);color:#fff;animation:pulse 1s infinite alternate}
 
 .chat-box{display:block !important;visibility:visible !important;opacity:1 !important}
+
+.series-bar{background:#050a18;border-bottom:1px solid var(--gold);padding:6px 14px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font-size:0.75rem;font-weight:bold}
+.score-pill{background:var(--card);border:1px solid var(--c9);padding:3px 10px;border-radius:12px;color:#fff;letter-spacing:1px}
+.hist-log{font-size:0.68rem;color:#94a3b8}

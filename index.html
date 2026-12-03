@@ -4,17 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>C9 DraftMind AI V7 | Riot Data Dragon + Gemini War-Room</title>
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
 <header>
-  <div class="brand">C9 DRAFTMIND <span>AI V10</span><span class="badge" id="patch-badge">CONNECTING RIOT API...</span></div>
+  <div class="brand">C9 DRAFTMIND <span>AI V11</span><span class="badge" id="patch-badge">CONNECTING RIOT API...</span></div>
   <div>
     <button type="button" class="g-btn active" id="g1" onclick="setG(1)">GAME 1</button>
     <button type="button" class="g-btn" id="g2" onclick="setG(2)">GAME 2 (FEARLESS)</button>
     <button type="button" class="g-btn" id="g3" onclick="setG(3)">GAME 3 (FEARLESS)</button>
   </div>
 </header>
+<div class="series-bar">
+  <span style="color:var(--gold)">🏆 BO3 SERIES:</span>
+  <span class="score-pill" id="series-score">C9 0 — 0 OPP</span>
+  <button type="button" class="g-btn" style="border-color:var(--c9);color:var(--c9)" onclick="recordWin('C9')">+ C9 WIN</button>
+  <button type="button" class="g-btn" style="border-color:var(--red);color:var(--red)" onclick="recordWin('OPP')">+ OPP WIN</button>
+  <span class="hist-log" id="series-hist">No games recorded yet.</span>
+</div>
 <div class="top-bar">
   <span style="color:#94a3b8;font-weight:bold">🎯 OPPONENT:</span>
   <select class="sel" id="opp-team" onchange="changeOpp()">
@@ -48,7 +55,8 @@
       <div>
         <button type="button" class="btn" onclick="auto()">⚡ AI AUTO</button>
         <button type="button" class="btn" style="background:#f59e0b;color:#000" onclick="undoPick()">↩ UNDO</button>
-        <button type="button" class="btn" style="background:#10b981;color:#000" onclick="exportPlan()">📋 EXPORT</button>
+        <button type="button" class="btn" style="background:#10b981;color:#000" onclick="exportPlan()">📋 COPY</button>
+        <button type="button" class="btn" style="background:#38bdf8;color:#000" onclick="printDossier()">🖨️ PDF SHEET</button>
         <button type="button" class="btn" style="background:#ef4444;color:#fff" onclick="rst()">RESET</button>
       </div>
     </div>
@@ -135,7 +143,7 @@
     <div class="bans" id="rb"></div><div id="rp"></div>
   </div>
 </div>
-<script src="engine.js?v=30"></script>
-<script src="ai.js?v=30"></script>
+<script src="engine.js?v=31"></script>
+<script src="ai.js?v=31"></script>
 </body>
 </html>
