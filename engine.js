@@ -1,4 +1,53 @@
 
+let timerVal = 30, timerPaused = false;
+setInterval(function(){
+  if(timerPaused || s >= O.length) return;
+  timerVal--;
+  const el = document.getElementById("shot-clock");
+  if(el){
+    el.innerText = "⏱️ " + timerVal + "s";
+    el.classList.toggle("urgent", timerVal <= 5);
+  }
+  if(timerVal <= 5 && timerVal > 0 && typeof playTone === "function") playTone(880, 0.06);
+  if(timerVal <= 0){ timerVal = 30; auto(); }
+}, 1000);
+function toggleClock(){
+  timerPaused = !timerPaused;
+  const el = document.getElementById("shot-clock");
+  if(el) el.innerText = timerPaused ? "⏸️ PAUSED" : ("⏱️ " + timerVal + "s");
+}
+function undoPick(){
+  if(s <= 0) return;
+  s--;
+  const c = O[s];
+  if(c.t === "B"){ if(c.y === "ban") bb[c.i] = 0; else bp[c.i] = 0; }
+  else { if(c.y === "ban") rb[c.i] = 0; else rp[c.i] = 0; }
+  if(wrHistory.length > 1) wrHistory.pop();
+  timerVal = 30;
+  if(typeof playTone === "function") playTone(400, 0.1);
+  upd();
+}
+function drawSpikes(bSt, rSt){
+  const cv = document.getElementById("spikeChart");
+  if(!cv) return;
+  const ctx = cv.getContext("2d"), w = cv.width, h = cv.height;
+  ctx.clearRect(0,0,w,h);
+  const bPts = [bSt[0], (bSt[0]+bSt[2])/2, bSt[1]];
+  const rPts = [rSt[0], (rSt[0]+rSt[2])/2, rSt[1]];
+  function plot(pts, col){
+    ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.beginPath();
+    pts.forEach((v, i) => {
+      const x = 25 + i * ((w - 50) / 2);
+      const y = h - ((Math.min(10, v) / 10) * (h - 18) + 9);
+      if(i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+  }
+  plot(bPts, "#00aeff"); plot(rPts, "#ff3b5c");
+  ctx.fillStyle = "#64748b"; ctx.font = "bold 8px sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("0-15m EARLY", 38, h - 2); ctx.fillText("15-25m MID", w/2, h - 2); ctx.fillText("25-40m LATE", w - 38, h - 2);
+}
+
 let wrHistory = [50];
 function toggleStage(){
   document.body.classList.toggle("stage-mode");
@@ -120,7 +169,7 @@ function pick(id){
   const c = O[s];
   if(c.t==="B"){ if(c.y==="ban") bb[c.i]=id; else bp[c.i]=id; }
   else { if(c.y==="ban") rb[c.i]=id; else rp[c.i]=id; }
-  s++; if(typeof playTone==="function") playTone(540,0.09); upd();
+  s++; timerVal=30; if(typeof playTone==="function") playTone(540,0.09); upd();
 }
 function auto(){
   if(s>=O.length || !C.length) return;
@@ -128,7 +177,7 @@ function auto(){
   const avail = C.filter(x => !lk.includes(x.id) && !us.includes(x.id));
   if(avail.length) pick(avail[Math.floor(Math.random()*Math.min(15,avail.length))].id);
 }
-function rst(){ s=0; wrHistory=[50]; bb=new Array(3).fill(0); rb=new Array(3).fill(0); bp=new Array(5).fill(0); rp=new Array(5).fill(0); document.getElementById("srch").value=""; upd(); }
+function rst(){ s=0; timerVal=30; wrHistory=[50]; bb=new Array(3).fill(0); rb=new Array(3).fill(0); bp=new Array(5).fill(0); rp=new Array(5).fill(0); document.getElementById("srch").value=""; upd(); }
 function getCh(id){ return C.find(x => x.id === id); }
 function drawRadar(bSt, rSt){
   const cv = document.getElementById("radar"), ctx = cv.getContext("2d"), cx=85, cy=85, rad=58, lbls=["EARLY","SCALE","FIGHT","BURST","CC"];
@@ -173,7 +222,7 @@ function upd(){
   drawRadar(bSt,rSt); drawMap(bSt,rSt);
   ws = Math.min(74, Math.max(26, ws));
   if(s === 0) wrHistory = [50]; else if(wrHistory.length <= s) wrHistory.push(Number(ws.toFixed(1)));
-  drawSwing();
+  drawSwing(); drawSpikes(bSt, rSt);
   const bChs = bp.filter(Boolean).map(getCh).filter(Boolean);
   let syn = 50 + bChs.length * 6;
   let dmgTypes = new Set(bChs.flatMap(c => c.tags));

@@ -63,3 +63,7 @@ body.stage-mode header { background: linear-gradient(90deg, #001f3f, #00aeff, #3
 .syn-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; font-weight: bold; }
 .syn-badge { background: rgba(0,230,118,0.18); border: 1px solid var(--green); color: var(--green); padding: 2px 7px; border-radius: 10px; font-size: 0.68rem; }
 .swing-box { margin-top: 10px; background: #060b16; border: 1px solid var(--border); border-radius: 6px; padding: 9px; text-align: center; }
+
+.clock-badge{background:#040812;border:1px solid var(--gold);color:var(--gold);padding:4px 8px;border-radius:4px;font-family:monospace;font-size:0.78rem;font-weight:bold;cursor:pointer}
+.clock-badge.urgent{border-color:var(--red);color:var(--red);animation:pulse 0.6s infinite alternate}
+.spike-box{margin-top:10px;background:#060b16;border:1px solid var(--border);border-radius:6px;padding:9px;text-align:center}
