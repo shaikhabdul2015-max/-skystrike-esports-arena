@@ -56,3 +56,10 @@ header{background:linear-gradient(90deg,#050b1a,#0d1e3d,#050b1a);border-bottom:2
 .chat-log{font-size:0.74rem;color:#e9d5ff;margin-bottom:6px;line-height:1.4}
 .chat-in-row{display:flex;gap:5px}
 .chat-in{flex:1;background:var(--card);border:1px solid var(--border);color:#fff;padding:6px 8px;border-radius:4px;font-size:0.75rem;outline:none}
+
+body.stage-mode .col:nth-child(2) > .col, body.stage-mode .chat-box, body.stage-mode .top-bar input { display: none !important; }
+body.stage-mode header { background: linear-gradient(90deg, #001f3f, #00aeff, #3b0764); }
+.syn-box { margin-top: 10px; background: #060b16; border: 1px solid var(--border); border-radius: 6px; padding: 9px; font-size: 0.74rem; }
+.syn-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; font-weight: bold; }
+.syn-badge { background: rgba(0,230,118,0.18); border: 1px solid var(--green); color: var(--green); padding: 2px 7px; border-radius: 10px; font-size: 0.68rem; }
+.swing-box { margin-top: 10px; background: #060b16; border: 1px solid var(--border); border-radius: 6px; padding: 9px; text-align: center; }

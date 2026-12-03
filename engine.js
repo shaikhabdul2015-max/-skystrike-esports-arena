@@ -1,3 +1,33 @@
+
+let wrHistory =;
+function toggleStage(){
+  document.body.classList.toggle("stage-mode");
+  const on = document.body.classList.contains("stage-mode");
+  document.getElementById("stage-btn").innerText = on ? "🖥️ EXIT STAGE" : "📺 STAGE VIEW";
+  if(typeof playTone === "function") playTone(700, 0.12);
+}
+function drawSwing(){
+  const cv = document.getElementById("swingChart");
+  if(!cv) return;
+  const ctx = cv.getContext("2d"), w = cv.width, h = cv.height;
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2); ctx.stroke();
+  if(wrHistory.length < 2) return;
+  ctx.strokeStyle = "#00aeff"; ctx.lineWidth = 2.5; ctx.beginPath();
+  wrHistory.forEach((val, idx) => {
+    const x = (idx / Math.max(1, wrHistory.length - 1)) * (w - 16) + 8;
+    const y = h - (((val - 25) / 50) * (h - 14) + 7);
+    if(idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+  wrHistory.forEach((val, idx) => {
+    const x = (idx / Math.max(1, wrHistory.length - 1)) * (w - 16) + 8;
+    const y = h - (((val - 25) / 50) * (h - 14) + 7);
+    ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI*2);
+    ctx.fillStyle = val >= 50 ? "#00e676" : "#ff3b5c"; ctx.fill();
+  });
+}
 let PATCH = "14.23.1", C = [], g = 1, s = 0, rf = "ALL";
 let bb = new Array(3).fill(0), rb = new Array(3).fill(0), bp = new Array(5).fill(0), rp = new Array(5).fill(0);
 const R = ["TOP","JGL","MID","ADC","SUP"];
@@ -98,7 +128,7 @@ function auto(){
   const avail = C.filter(x => !lk.includes(x.id) && !us.includes(x.id));
   if(avail.length) pick(avail[Math.floor(Math.random()*Math.min(15,avail.length))].id);
 }
-function rst(){ s=0; bb=new Array(3).fill(0); rb=new Array(3).fill(0); bp=new Array(5).fill(0); rp=new Array(5).fill(0); document.getElementById("srch").value=""; upd(); }
+function rst(){ s=0; wrHistory=[50]; bb=new Array(3).fill(0); rb=new Array(3).fill(0); bp=new Array(5).fill(0); rp=new Array(5).fill(0); document.getElementById("srch").value=""; upd(); }
 function getCh(id){ return C.find(x => x.id === id); }
 function drawRadar(bSt, rSt){
   const cv = document.getElementById("radar"), ctx = cv.getContext("2d"), cx=85, cy=85, rad=58, lbls=["EARLY","SCALE","FIGHT","BURST","CC"];
@@ -142,6 +172,21 @@ function upd(){
   if(bCnt>0) bSt=bSt.map(v=>v/bCnt); if(rCnt>0) rSt=rSt.map(v=>v/rCnt);
   drawRadar(bSt,rSt); drawMap(bSt,rSt);
   ws = Math.min(74, Math.max(26, ws));
+  if(s === 0) wrHistory =; else if(wrHistory.length <= s) wrHistory.push(Number(ws.toFixed(1)));
+  drawSwing();
+  const bChs = bp.filter(Boolean).map(getCh).filter(Boolean);
+  let syn = 50 + bChs.length * 6;
+  let dmgTypes = new Set(bChs.flatMap(c => c.tags));
+  if(dmgTypes.has("Mage") && (dmgTypes.has("Fighter") || dmgTypes.has("Marksman"))) syn += 12;
+  syn = Math.min(99, syn);
+  const synEl = document.getElementById("syn-score"), alEl = document.getElementById("syn-alert");
+  if(synEl) synEl.innerText = "SYNERGY: " + syn + "/100";
+  if(alEl){
+    if(bChs.length >= 3 && !dmgTypes.has("Mage")) alEl.innerHTML = "<span style='color:#ff3b5c'>⚠️ <b>Draft Mistake Alert:</b> Low Magic (AP) damage — enemy frontline can stack Armor!</span>";
+    else if(bChs.length >= 3 && !dmgTypes.has("Tank") && !dmgTypes.has("Fighter")) alEl.innerHTML = "<span style='color:#f5b041'>⚠️ <b>Frontline Warning:</b> Squishy team composition — draft a Tank/Engage support!</span>";
+    else if(bChs.length >= 2) alEl.innerHTML = "<span style='color:#00e676'>🔥 <b>Strong Combo Synergy:</b> Balanced damage profile & objective engage priority!</span>";
+    else alEl.innerHTML = "Draft champions to analyze composition balance & combo alerts.";
+  }
   document.getElementById("b-wr").innerText = "CLOUD9: " + ws.toFixed(1) + "%";
   document.getElementById("r-wr").innerText = "OPPONENT: " + (100-ws).toFixed(1) + "%";
   document.getElementById("bar").style.width = ws + "%";

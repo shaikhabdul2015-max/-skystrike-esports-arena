@@ -8,7 +8,7 @@
 </head>
 <body>
 <header>
-  <div class="brand">C9 DRAFTMIND <span>AI V7</span><span class="badge" id="patch-badge">CONNECTING RIOT API...</span></div>
+  <div class="brand">C9 DRAFTMIND <span>AI V8</span><span class="badge" id="patch-badge">CONNECTING RIOT API...</span></div>
   <div>
     <button type="button" class="g-btn active" id="g1" onclick="setG(1)">GAME 1</button>
     <button type="button" class="g-btn" id="g2" onclick="setG(2)">GAME 2 (FEARLESS)</button>
@@ -28,6 +28,7 @@
   <button type="button" class="mm-btn" onclick="document.getElementById('img-in').click()">📸 SCAN</button>
   <input type="file" id="img-in" accept="image/*" style="display:none" onchange="scanImage(this)">
   <button type="button" class="g-btn" id="sfx-btn" onclick="toggleSfx()">🔊 SFX: ON</button>
+  <button type="button" class="mm-btn" id="stage-btn" onclick="toggleStage()">📺 STAGE VIEW</button>
   <input type="password" class="key-in" id="gem-key" placeholder="🔑 Optional Gemini API Key">
 </div>
 <div class="winbar">
@@ -67,6 +68,14 @@
         <span style="font-size:0.65rem;color:var(--green)" id="engine-status">● LIVE DDRAGON + AI</span>
       </div>
       <div class="recs" id="recs"></div>
+      <div class="syn-box">
+        <div class="syn-hdr"><span style="color:var(--c9)">🧠 LIVE SYNERGY & MISTAKE DETECTOR</span><span class="syn-badge" id="syn-score">SYNERGY: 50/100</span></div>
+        <div id="syn-alert" style="color:#cbd5e1">Draft champions to analyze composition balance & combo alerts.</div>
+      </div>
+      <div class="swing-box">
+        <div style="font-size:0.68rem;color:var(--gold);font-weight:bold;margin-bottom:4px">📈 LIVE WIN-PROBABILITY SWING TIMELINE</div>
+        <canvas id="swingChart" width="300" height="75" style="width:100%;max-width:340px;height:75px;background:#040812;border-radius:4px;border:1px solid #1e293b"></canvas>
+      </div>
       <div class="lanes-box">
         <div style="font-size:0.68rem;color:var(--c9);font-weight:bold;margin-bottom:6px">📊 LANE-BY-LANE MATCHUP TELEMETRY</div>
         <div id="lanes-list"></div>
@@ -114,7 +123,7 @@
     <div class="bans" id="rb"></div><div id="rp"></div>
   </div>
 </div>
-<script src="engine.js?v=24"></script>
-<script src="ai.js?v=24"></script>
+<script src="engine.js?v=25"></script>
+<script src="ai.js?v=25"></script>
 </body>
 </html>
