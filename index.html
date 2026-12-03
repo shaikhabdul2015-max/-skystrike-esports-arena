@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>C9 DraftMind AI V7 | Riot Data Dragon + Gemini War-Room</title>
-<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="style.css?v=36">
 </head>
 <body>
 <header>
-  <div class="brand">C9 DRAFTMIND <span>AI V14</span><span class="badge" id="patch-badge">CONNECTING RIOT API...</span></div>
+  <div class="brand">C9 DRAFTMIND <span>AI V15</span><span class="badge" id="patch-badge">CONNECTING RIOT API...</span></div>
   <div>
     <button type="button" class="g-btn active" id="g1" onclick="setG(1)">GAME 1</button>
     <button type="button" class="g-btn" id="g2" onclick="setG(2)">GAME 2 (FEARLESS)</button>
@@ -33,6 +33,8 @@
   <button type="button" class="mm-btn" id="mic-btn" onclick="startVoice()">🎙️ VOICE</button>
   <button type="button" class="mm-btn" id="call-btn" onclick="toggleLiveCall()">📞 LIVE CALL</button>
   <button type="button" class="mm-btn" onclick="speakBrief()">🔊 BRIEF</button>
+  <button type="button" class="mm-btn" style="border-color:var(--gold);color:var(--gold)" onclick="playPodcast()">🎙️ AI PODCAST</button>
+  <button type="button" class="g-btn" onclick="exportJSON()">📦 JSON</button>
   <button type="button" class="mm-btn" onclick="document.getElementById('img-in').click()">📸 UPLOAD</button>
   <button type="button" class="mm-btn" onclick="toggleCam()">📷 LIVE CAM</button>
   <input type="file" id="img-in" accept="image/*" style="display:none" onchange="scanImage(this)"><input type="file" id="native-cam" accept="image/*" capture="environment" style="display:none" onchange="scanImage(this)">
@@ -149,7 +151,7 @@
     <div class="bans" id="rb"></div><div id="rp"></div>
   </div>
 </div>
-<script src="engine.js?v=35"></script>
-<script src="ai.js?v=35"></script>
+<script src="engine.js?v=36"></script>
+<script src="ai.js?v=36"></script>
 </body>
 </html>

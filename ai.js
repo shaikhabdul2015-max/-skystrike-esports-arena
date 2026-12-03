@@ -1,4 +1,33 @@
 
+function playPodcast(){
+  if(!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  var wrTxt = document.getElementById("b-wr").innerText;
+  var synTxt = document.getElementById("syn-score").innerText;
+  var line1 = new SpeechSynthesisUtterance("Analyst Desk: Looking at the draft telemetry, " + wrTxt + " with " + synTxt + ".");
+  line1.pitch = 1.2; line1.rate = 1.08;
+  var line2 = new SpeechSynthesisUtterance("Head Coach: Agreed. If Cloud9 secures early Voidgrubs and plays around our signature carries, we close this series cleanly.");
+  line2.pitch = 0.85; line2.rate = 0.98;
+  document.getElementById("chat-log").innerHTML = "🎙️ <b>Dual-Coach AI Broadcast Debate Playing...</b><br>• <i>Analyst:</i> " + wrTxt + " (" + synTxt + ")<br>• <i>Head Coach:</i> Execute Voidgrubs tempo & play around signature carries.";
+  window.speechSynthesis.speak(line1);
+  window.speechSynthesis.speak(line2);
+}
+function exportJSON(){
+  var data = {
+    project: "C9 DraftMind AI V15",
+    patch: PATCH, game: g, series: {c9: c9Wins, opp: oppWins},
+    blueBans: bb, redBans: rb, bluePicks: bp, redPicks: rp,
+    winRateHistory: wrHistory,
+    synergy: document.getElementById("syn-score").innerText
+  };
+  var blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "c9-draftmind-v15-telemetry.json";
+  a.click();
+}
+
+
 var liveCallOn = false, camStream = null;
 function toggleLiveCall(){
   liveCallOn = !liveCallOn;
