@@ -156,4 +156,4 @@ function upd(){
   const style = bSt[2]>bSt[0] ? "5v5 Objective Teamfight" : "Early Skirmish & Tempo";
   document.getElementById("gameplan").innerHTML = `<b>📋 AI MATCH GAMEPLAN (GAME ${g} | PATCH ${PATCH}):</b><br>• <b>Win Condition:</b> ${style}<br>• <b>Fearless Locked:</b> ${lk.length} Champions<br>• <b>Active Pool:</b> ${C.length} Official Riot Champions`;
 }
-initRiotAPI();
+initRiotAPI().catch(console.error);

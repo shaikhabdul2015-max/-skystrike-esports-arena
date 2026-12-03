@@ -103,7 +103,7 @@
         </div>
         <div class="chat-log" id="chat-log">💬 <b>AI Coach:</b> Live Riot Games API connected. Ask a question or enter an optional Gemini API Key above for LLM reasoning!</div>
         <div class="chat-in-row">
-          <input class="chat-in" id="chat-in" placeholder="Ask AI Coach (or use Gemini LLM)..." onkeydown="if(event.key==='Enter')askCoach()">
+          <input class="chat-in" id="chat-in" placeholder="Ask AI Coach (or use Gemini LLM)..." onkeydown="if(arguments[0].key==='Enter')askCoach()">
           <button type="button" class="btn" style="background:var(--purple);color:#fff" onclick="askCoach()">ASK AI</button>
         </div>
       </div>

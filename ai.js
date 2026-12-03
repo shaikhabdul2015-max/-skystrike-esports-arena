@@ -10,7 +10,7 @@ function changeOpp(){
 }
 
 function speak(msg){ if("speechSynthesis" in window){ window.speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(msg); u.rate=1.05; window.speechSynthesis.speak(u); } }
-function speakBrief(){ speak(document.getElementById("b-wr").innerText + ". " + document.getElementById("gameplan").innerText.replace(/📋|•/g,"")); }
+function speakBrief(){ speak(document.getElementById("b-wr").innerText + ". " + document.getElementById("gameplan").innerText.replace(/[📋•]/g,"")); }
 
 function startVoice(){
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -25,7 +25,7 @@ function startVoice(){
     else {
       var found = C.find(c => txt.includes(c.n.toLowerCase()));
       if(found){ pick(found.id); speak("Locked " + found.n); }
-      else askCoach(txt);
+      else askCoach(txt).catch(console.error);
     }
   };
   rec.onend = () => { btn.classList.remove("listening"); btn.innerText = "🎙️ VOICE"; };
@@ -56,8 +56,8 @@ async function askCoach(cq){
   if(!q){ alert("Type a question first!"); return; }
   if(!cq) inp.value = "";
   var key = document.getElementById("gem-key").value.trim();
-  var bNames = bp.filter(Boolean).map(id=>getCh(id)?.n).join(", ") || "None";
-  var rNames = rp.filter(Boolean).map(id=>getCh(id)?.n).join(", ") || "None";
+  const fmtNames = arr => arr.filter(Boolean).map(id=>getCh(id)?.n).join(", ") || "None";
+  var bNames = fmtNames(bp), rNames = fmtNames(rp);
   if(key){
     document.getElementById("chat-log").innerHTML = "⏳ <b>Gemini AI:</b> Analyzing live Riot draft telemetry...";
     try{
@@ -70,7 +70,7 @@ async function askCoach(cq){
       if(reply){ document.getElementById("chat-log").innerHTML = "✨ <b>Gemini Pro Coach:</b> " + reply; speak(reply); return; }
     }catch(e){}
   }
-  var ql = q.toLowerCase(), ans = "";
+  var ql = q.toLowerCase(), ans;
   if(ql.includes("counter")) ans = rNames!=="None" ? `Against <b>${rNames}</b>, prioritize high-CC engage and side-lane pressure.` : "Draft enemy champions first to compute exact counters.";
   else if(ql.includes("threat")) ans = rNames!=="None" ? `Primary enemy threat is <b>${rNames.split(",")[0]}</b>. Track their ultimate cooldowns before Dragon.` : "Awaiting enemy picks.";
   else if(ql.includes("weakness")) ans = "Watch early jungle river vision before Voidgrubs spawn at 6:00.";
@@ -112,5 +112,5 @@ function runSim(){
 
 function exportPlan(){
   var txt = `C9 DRAFTMIND AI V7 REPORT (PATCH ${PATCH} | GAME ${g})\n${document.getElementById("b-wr").innerText}\n${document.getElementById("gameplan").innerText}`;
-  navigator.clipboard.writeText(txt); alert("Official Riot Telemetry Report copied!");
+  navigator.clipboard.writeText(txt).catch(console.error); alert("Official Riot Telemetry Report copied!");
 }
