@@ -1,4 +1,3 @@
-function makeAvatar(n,t){var c=t==="Fighter"?"#f59e0b":t==="Mage"?"#a855f7":t==="Assassin"?"#ef4444":t==="Tank"?"#3b82f6":t==="Marksman"?"#10b981":"#06b6d4";var i=n.replace(/[^A-Za-z]/g,"").slice(0,2).toUpperCase();var g="<svg xmlns='http://w3.org' width='64' height='64'><rect width='64' height='64' rx='10' fill='#0f172a'/><rect x='2' y='2' width='60' height='60' rx='8' fill='none' stroke='"+c+"' stroke-width='3'/><text x='32' y='40' font-family='sans-serif' font-size='22' font-weight='bold' fill='"+c+"' text-anchor='middle'>"+i+"</text></svg>";return "data:image/svg+xml;utf8,"+encodeURIComponent(g);}
 let PATCH = "14.23.1", C = [], g = 1, s = 0, rf = "ALL";
 let bb = new Array(3).fill(0), rb = new Array(3).fill(0), bp = new Array(5).fill(0), rp = new Array(5).fill(0);
 const R = ["TOP","JGL","MID","ADC","SUP"];
@@ -18,6 +17,12 @@ const FL = {
   3: ["KSante","Vi","Azir","Jinx","Nautilus","Renekton","Sejuani","Orianna","Kaisa","Rakan","Rumble","Maokai","Ahri","Varus","Renata"]
 };
 
+function makeAvatar(name, tag){
+  const col = tag==="Fighter"?"#f59e0b":(tag==="Mage"?"#a855f7":(tag==="Assassin"?"#ef4444":(tag==="Tank"?"#3b82f6":(tag==="Marksman"?"#10b981":"#06b6d4"))));
+  const ini = name.replace(/[^A-Za-z]/g,"").slice(0,2).toUpperCase();
+  const svg = `<svg xmlns='http://w3.org' width='64' height='64'><rect width='64' height='64' rx='10' fill='#0f172a'/><rect x='2' y='2' width='60' height='60' rx='8' fill='none' stroke='${col}' stroke-width='3'/><text x='32' y='40' font-family='sans-serif' font-size='22' font-weight='bold' fill='${col}' text-anchor='middle'>${ini}</text></svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
 
 function loadBackupChamps(){
   const list = [
@@ -48,8 +53,7 @@ function loadBackupChamps(){
     ["Braum","Braum",["Tank","Support"],6,7,8,3,8,51.4]
   ];
   C = list.map(x => ({
-    id:x[0], n:x[1], tags:x[2],
-    img: makeAvatar(typeof ch!=="undefined"?ch.name:x[1], typeof ch!=="undefined"?ch.tags[0]:x[2][0]), x[2][0]),
+    id:x[0], n:x[1], tags:x[2], img:makeAvatar(x[1], x[2][0]),
     e:x[3], s:x[4], tf:x[5], b:x[6], c:x[7], w:x[8]
   }));
 }
@@ -66,8 +70,7 @@ async function initRiotAPI(){
       const inf = ch.info;
       const wr = 48.5 + ((inf.attack + inf.magic + inf.defense) % 5) * 0.85;
       return {
-        id: ch.id, n: ch.name, tags: ch.tags,
-        img: makeAvatar(typeof ch!=="undefined"?ch.name:x[1], typeof ch!=="undefined"?ch.tags[0]:x[2][0]), ch.tags[0]),
+        id: ch.id, n: ch.name, tags: ch.tags, img: makeAvatar(ch.name, ch.tags[0]),
         e: Math.min(10, inf.attack + 2), s: Math.min(10, inf.magic + 3),
         tf: Math.min(10, Math.round((inf.defense + inf.magic)/1.5) + 2),
         b: Math.min(10, Math.max(inf.attack, inf.magic)),
@@ -75,7 +78,8 @@ async function initRiotAPI(){
       };
     });
   }catch(e){
-    document.getElementById("patch-badge").innerText = "PRO META POOL (25 CHAMPS)"; loadBackupChamps();
+    document.getElementById("patch-badge").innerText = "PRO META POOL (25 CHAMPS)";
+    loadBackupChamps();
   }
   upd();
 }
@@ -94,15 +98,7 @@ function auto(){
   const avail = C.filter(x => !lk.includes(x.id) && !us.includes(x.id));
   if(avail.length) pick(avail[Math.floor(Math.random()*Math.min(15,avail.length))].id);
 }
-function rst(){ s=0; bb=[0,0,0]; rb=[0,0,0]; bp=[0,0,0,0,0]; rp=[0,0,0,0,0]; document.getElementById("srch").value=""; upd(); }
-
-function makeAvatar(name, tag){
-  const col = tag==="Fighter"?"#f59e0b":(tag==="Mage"?"#a855f7":(tag==="Assassin"?"#ef4444":(tag==="Tank"?"#3b82f6":(tag==="Marksman"?"#10b981":"#06b6d4"))));
-  const ini = name.replace(/[^A-Za-z]/g,"").slice(0,2).toUpperCase();
-  const svg = `<svg xmlns='http://w3.org' width='64' height='64'><rect width='64' height='64' rx='10' fill='#0f172a'/><rect x='2' y='2' width='60' height='60' rx='8' fill='none' stroke='${col}' stroke-width='3'/><text x='32' y='39' font-family='sans-serif' font-size='22' font-weight='bold' fill='${col}' text-anchor='middle'>${ini}</text></svg>`;
-  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-}
-
+function rst(){ s=0; bb=new Array(3).fill(0); rb=new Array(3).fill(0); bp=new Array(5).fill(0); rp=new Array(5).fill(0); document.getElementById("srch").value=""; upd(); }
 function getCh(id){ return C.find(x => x.id === id); }
 function drawRadar(bSt, rSt){
   const cv = document.getElementById("radar"), ctx = cv.getContext("2d"), cx=85, cy=85, rad=58, lbls=["EARLY","SCALE","FIGHT","BURST","CC"];
@@ -138,7 +134,7 @@ function upd(){
   const lk = FL[g], us = [...bb,...rb,...bp,...rp].filter(Boolean);
   document.getElementById("pool").innerHTML = C.filter(x => (rf==="ALL" || x.tags.includes(rf)) && x.n.toLowerCase().includes(q)).map(x => {
     const isFl = lk.includes(x.id), off = isFl || us.includes(x.id);
-    return `<div class="ch ${off?'off':''}" onclick="pick('${x.id}')"><img src="${x.img}" loading="lazy"><b>${isFl?'🔒':''}${x.n}</b><br><small style="color:#64748b">${x.w}%</small></div>`;
+    return `<div class="ch ${off?'off':''}" onclick="pick('${x.id}')"><img src="${x.img}"><b>${isFl?'🔒':''}${x.n}</b><br><small style="color:#64748b">${x.w}%</small></div>`;
   }).join("");
   let ws=50, bSt=[2,2,2,2,2], rSt=[2,2,2,2,2], bCnt=0, rCnt=0;
   bp.filter(Boolean).forEach(id=>{ const c=getCh(id); if(c){ bCnt++; ws+=(c.w-50); bSt[0]+=c.e; bSt[1]+=c.s; bSt[2]+=c.tf; bSt[3]+=c.b; bSt[4]+=c.c; }});
