@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>C9 DraftMind AI V7 | Riot Data Dragon + Gemini War-Room</title>
-<link rel="stylesheet" href="style.css?v=32">
+<link rel="stylesheet" href="style.css?v=33">
 </head>
 <body>
 <header>
@@ -51,15 +51,17 @@
   </div>
   <div>
     <div class="turn">
-      <div><span id="tl">BLUE BAN 1</span> <span class="clock-badge" id="shot-clock" onclick="toggleClock()" title="Click to Pause/Resume">⏱️ 30s</span></div>
-      <div>
+      <div class="turn-top"><span id="tl">BLUE BAN 1</span><span class="clock-badge" id="shot-clock" onclick="toggleClock()" title="Click to Pause/Resume">⏱️ 30s</span></div>
+      <div class="btn-row-3">
         <button type="button" class="btn" onclick="auto()">⚡ AI AUTO</button>
         <button type="button" class="btn" style="background:#f59e0b;color:#000" onclick="undoPick()">↩ UNDO</button>
+        <button type="button" class="btn" style="background:#ef4444;color:#fff" onclick="rst()">🔄 RESET</button>
+      </div>
+      <div class="btn-row-4">
         <button type="button" class="btn" style="background:#10b981;color:#000" onclick="exportPlan()">📋 COPY</button>
         <button type="button" class="btn" style="background:#38bdf8;color:#000" onclick="printDossier()">🖨️ PDF</button>
-        <button type="button" class="btn" style="background:#a855f7;color:#fff" onclick="shareDraft()">🔗 SHARE URL</button>
+        <button type="button" class="btn" style="background:#a855f7;color:#fff" onclick="shareDraft()">🔗 SHARE</button>
         <button type="button" class="btn" style="background:#f97316;color:#000" onclick="runAutopsy()">🔍 AUTOPSY</button>
-        <button type="button" class="btn" style="background:#ef4444;color:#fff" onclick="rst()">RESET</button>
       </div>
     </div>
     <div class="col">
@@ -145,7 +147,7 @@
     <div class="bans" id="rb"></div><div id="rp"></div>
   </div>
 </div>
-<script src="engine.js?v=32"></script>
-<script src="ai.js?v=32"></script>
+<script src="engine.js?v=33"></script>
+<script src="ai.js?v=33"></script>
 </body>
 </html>

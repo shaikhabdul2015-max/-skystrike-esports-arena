@@ -78,3 +78,9 @@ video{width:100%;max-width:300px;border-radius:6px;border:1px solid var(--purple
 .series-bar{background:#050a18;border-bottom:1px solid var(--gold);padding:6px 14px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font-size:0.75rem;font-weight:bold}
 .score-pill{background:var(--card);border:1px solid var(--c9);padding:3px 10px;border-radius:12px;color:#fff;letter-spacing:1px}
 .hist-log{font-size:0.68rem;color:#94a3b8}
+
+.turn{flex-direction:column;align-items:stretch;gap:7px}
+.turn-top{display:flex;justify-content:space-between;align-items:center}
+.btn-row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.btn-row-4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.btn-row-3 .btn,.btn-row-4 .btn{width:100%;text-align:center;padding:7px 4px;font-size:0.68rem;letter-spacing:0.3px}
