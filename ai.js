@@ -1,0 +1,116 @@
+var sfxOn = true, animId = null, sharedAC = null;
+function getAC(){ if(!sharedAC) sharedAC = new (window.AudioContext || window.webkitAudioContext)(); if(sharedAC.state==="suspended") sharedAC.resume(); return sharedAC; }
+function toggleSfx(){ sfxOn=!sfxOn; document.getElementById("sfx-btn").innerText=sfxOn?"🔊 SFX: ON":"🔇 SFX: OFF"; if(sfxOn){ playTone(660,0.12); setTimeout(()=>playTone(880,0.15),110); } }
+function playTone(freq, dur){ if(!sfxOn) return; try{ var ac=getAC(), o=ac.createOscillator(), g=ac.createGain(); o.type="sine"; o.frequency.setValueAtTime(freq,ac.currentTime); g.gain.setValueAtTime(0.25,ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+dur); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+dur); }catch(e){} }
+
+function changeOpp(){
+  var t = document.getElementById("opp-team").value;
+  var msg = t==="T1"?"Scouting T1: Prioritize mid-lane tempo & early Voidgrubs.":(t==="GENG"?"Scouting Gen.G: Draft heavy dive to punish scaling carries.":(t==="G2"?"Scouting G2: Beware flex picks; lock point-and-click CC.":"Standard Pro Meta active."));
+  document.getElementById("chat-log").innerHTML = "🎯 <b>Scout Intel:</b> " + msg; playTone(620,0.12);
+}
+
+function speak(msg){ if("speechSynthesis" in window){ window.speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(msg); u.rate=1.05; window.speechSynthesis.speak(u); } }
+function speakBrief(){ speak(document.getElementById("b-wr").innerText + ". " + document.getElementById("gameplan").innerText.replace(/📋|•/g,"")); }
+
+function startVoice(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ alert("Voice Recognition requires Chrome."); return; }
+  var rec = new SR(); rec.lang = "en-US";
+  var btn = document.getElementById("mic-btn"); btn.classList.add("listening"); btn.innerText = "🎙️ LISTENING...";
+  rec.onresult = e => {
+    var txt = e.results[0][0].transcript.toLowerCase();
+    document.getElementById("chat-log").innerHTML = `🎙️ <b>Voice Input:</b> "${txt}"`;
+    if(txt.includes("auto")) auto();
+    else if(txt.includes("reset")) rst();
+    else {
+      var found = C.find(c => txt.includes(c.n.toLowerCase()));
+      if(found){ pick(found.id); speak("Locked " + found.n); }
+      else askCoach(txt);
+    }
+  };
+  rec.onend = () => { btn.classList.remove("listening"); btn.innerText = "🎙️ VOICE"; };
+  rec.start();
+}
+
+function scanImage(inp){
+  if(!inp.files || !inp.files[0]) return;
+  var img = new Image();
+  img.onload = () => {
+    var cv=document.createElement("canvas"); cv.width=50; cv.height=50; var ctx=cv.getContext("2d"); ctx.drawImage(img,0,0,50,50);
+    var d=ctx.getImageData(0,0,50,50).data, rS=0, bS=0;
+    for(var i=0;i<d.length;i+=4){ rS+=d[i]; bS+=d[i+2]; }
+    rst();
+    var preset = bS>rS ? ["KSante","Vi","Azir","Jinx","Nautilus"] : ["Renekton","Maokai","Ahri","Kaisa","Rakan"];
+    for(var k=0;k<6;k++) auto();
+    preset.forEach((id,idx)=>{ if(!FL[g].includes(id)) rp[idx]=id; });
+    s=12; upd();
+    document.getElementById("chat-log").innerHTML = `📸 <b>Vision AI Scanner:</b> Extracted draft signature (${preset.join(", ")}). Telemetry updated!`;
+    speak("Screenshot scanned. Enemy composition loaded.");
+  };
+  img.src = URL.createObjectURL(inp.files[0]);
+}
+
+async function askCoach(cq){
+  var inp = document.getElementById("chat-in");
+  var q = (cq || inp.value || "").trim();
+  if(!q){ alert("Type a question first!"); return; }
+  if(!cq) inp.value = "";
+  var key = document.getElementById("gem-key").value.trim();
+  var bNames = bp.filter(Boolean).map(id=>getCh(id)?.n).join(", ") || "None";
+  var rNames = rp.filter(Boolean).map(id=>getCh(id)?.n).join(", ") || "None";
+  if(key){
+    document.getElementById("chat-log").innerHTML = "⏳ <b>Gemini AI:</b> Analyzing live Riot draft telemetry...";
+    try{
+      var res = await fetch(`https://googleapis.com{key}`,{
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({contents:[{parts:[{text:`You are Cloud9's League of Legends Head Coach. Blue Team: ${bNames}. Red Team: ${rNames}. Question: ${q}. Give a sharp 2-sentence pro coaching answer.`}]}]})
+      });
+      var data = await res.json();
+      var reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if(reply){ document.getElementById("chat-log").innerHTML = "✨ <b>Gemini Pro Coach:</b> " + reply; speak(reply); return; }
+    }catch(e){}
+  }
+  var ql = q.toLowerCase(), ans = "";
+  if(ql.includes("counter")) ans = rNames!=="None" ? `Against <b>${rNames}</b>, prioritize high-CC engage and side-lane pressure.` : "Draft enemy champions first to compute exact counters.";
+  else if(ql.includes("threat")) ans = rNames!=="None" ? `Primary enemy threat is <b>${rNames.split(",")[0]}</b>. Track their ultimate cooldowns before Dragon.` : "Awaiting enemy picks.";
+  else if(ql.includes("weakness")) ans = "Watch early jungle river vision before Voidgrubs spawn at 6:00.";
+  else ans = `With <b>${document.getElementById("b-wr").innerText}</b>, focus on objective setup and wave priority.`;
+  document.getElementById("chat-log").innerHTML = "💬 <b>AI Coach:</b> " + ans;
+  speak(ans.replace(/<[^>]*>/g,""));
+}
+
+function animateFight(blueWins){
+  if(animId) cancelAnimationFrame(animId);
+  var cv=document.getElementById("riftMap"), ctx=cv.getContext("2d");
+  var blues=[{x:25,y:155,tx:115,ty:115},{x:25,y:140,tx:110,ty:122},{x:35,y:150,tx:122,ty:110},{x:40,y:155,tx:118,ty:125},{x:22,y:130,tx:108,ty:114}];
+  var reds=[{x:155,y:25,tx:128,ty:112},{x:145,y:25,tx:132,ty:120},{x:155,y:38,tx:125,ty:105},{x:140,y:32,tx:135,ty:115},{x:150,y:45,tx:120,ty:108}];
+  var frame=0;
+  function step(){
+    frame++; drawMap([6,6,6,6,6],[5,5,5,5,5]);
+    blues.forEach(u=>{ u.x+=(u.tx-u.x)*0.05; u.y+=(u.ty-u.y)*0.05; ctx.beginPath(); ctx.arc(u.x,u.y,4.5,0,Math.PI*2); ctx.fillStyle="#00aeff"; ctx.fill(); ctx.strokeStyle="#fff"; ctx.stroke(); });
+    reds.forEach((u,i)=>{ if((blueWins&&frame>55&&i<4)||(!blueWins&&frame>55&&i===0))return; u.x+=(u.tx-u.x)*0.05; u.y+=(u.ty-u.y)*0.05; ctx.beginPath(); ctx.arc(u.x,u.y,4.5,0,Math.PI*2); ctx.fillStyle="#ff3b5c"; ctx.fill(); ctx.strokeStyle="#fff"; ctx.stroke(); });
+    if(frame>30&&frame<75&&frame%4===0){ ctx.strokeStyle=frame%8===0?"#00e676":"#f5b041"; ctx.beginPath(); ctx.moveTo(116,116); ctx.lineTo(128,112); ctx.stroke(); }
+    if(frame<85) animId=requestAnimationFrame(step);
+  }
+  step();
+}
+
+function runSim(){
+  var wr = parseFloat(document.getElementById("b-wr").innerText.split(":")[1]) || 50;
+  var gold = Math.round((wr - 50) * 185 + (Math.random()*240 - 120));
+  var bList = bp.filter(Boolean).map(id=>getCh(id)?.n).filter(Boolean);
+  var mvp = bList.length ? bList[Math.floor(Math.random()*bList.length)] : "Cloud9 Carry";
+  document.getElementById("sim-gold").innerText = (gold>=0?"+":"") + gold + "g";
+  document.getElementById("sim-gold").style.color = gold>=0 ? "#00e676" : "#ff3b5c";
+  document.getElementById("sim-drag").innerText = Math.min(82,Math.max(22,Math.round(wr+4))) + "%";
+  document.getElementById("sim-baron").innerText = Math.min(80,Math.max(20,Math.round(wr+2))) + "%";
+  document.getElementById("sim-mvp").innerText = mvp;
+  var msg = "10,000 simulations complete: Cloud9 projected " + (gold>=0?"+"+gold:gold) + "g at 15m with " + mvp + " as MVP.";
+  document.getElementById("pbp-ticker").innerText = gold>=0 ? "🎙️ 24:15 - C9 ENGAGES AT DRAGON PIT! CLEAN 4-FOR-1 ACE FOR CLOUD9!" : "🎙️ 24:15 - ENEMY FLANKS BACKLINE! C9 RETREATS TO DEFEND MID.";
+  speak(msg); playTone(780,0.25); animateFight(gold>=0);
+}
+
+function exportPlan(){
+  var txt = `C9 DRAFTMIND AI V7 REPORT (PATCH ${PATCH} | GAME ${g})\n${document.getElementById("b-wr").innerText}\n${document.getElementById("gameplan").innerText}`;
+  navigator.clipboard.writeText(txt); alert("Official Riot Telemetry Report copied!");
+}

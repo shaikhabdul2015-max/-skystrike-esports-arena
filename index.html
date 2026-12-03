@@ -3,97 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>C9 DraftMind AI V3 | Multimodal Esports War-Room</title>
-<style>
-:root{--c9:#00aeff;--red:#ff3b5c;--bg:#040812;--panel:#0a1120;--card:#101a30;--gold:#f5b041;--green:#00e676;--purple:#a855f7;--border:#1d2c4a}
-*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Roboto,sans-serif}
-body{background:var(--bg);color:#e2e8f0;min-height:100vh}
-header{background:linear-gradient(90deg,#050b1a,#0d1e3d,#050b1a);border-bottom:2px solid var(--c9);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
-.brand{font-size:1.05rem;font-weight:900;letter-spacing:1px;color:var(--c9)}.brand span{color:#fff}
-.mm-badge{background:rgba(168,85,247,0.2);border:1px solid var(--purple);color:#d8b4fe;padding:2px 7px;border-radius:4px;font-size:0.62rem;font-weight:bold;margin-left:5px}
-.g-btn{background:var(--card);border:1px solid var(--border);color:#94a3b8;padding:5px 9px;border-radius:4px;font-size:0.7rem;font-weight:bold;cursor:pointer}
-.g-btn.active{background:var(--c9);color:#000;border-color:var(--c9)}
-.mm-bar{background:#070d1c;padding:8px 14px;border-bottom:1px solid var(--border);display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center}
-.mm-btn{background:linear-gradient(135deg,#1e1b4b,#311042);border:1px solid var(--purple);color:#f3e8ff;padding:6px 11px;border-radius:5px;font-size:0.72rem;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:4px}
-.mm-btn.listening{background:var(--red);border-color:#fff;animation:pulse 0.8s infinite alternate}
-@keyframes pulse{from{opacity:0.7}to{opacity:1}}
-.winbar{background:var(--panel);padding:9px 14px;border-bottom:1px solid var(--border)}
-.w-lbl{display:flex;justify-content:space-between;font-size:0.78rem;font-weight:900;margin-bottom:5px}
-.bar-bg{height:10px;background:var(--red);border-radius:5px;overflow:hidden}
-.bar-fill{height:100%;background:var(--c9);width:50%;transition:0.35s}
-.stage{display:grid;grid-template-columns:1fr;gap:10px;padding:10px;max-width:1200px;margin:0 auto}
-@media(min-width:900px){.stage{grid-template-columns:250px 1fr 250px}}
-.col{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px}
-.bans{display:flex;gap:4px;margin:8px 0}
-.ban{flex:1;height:28px;background:#060b16;border:1px dashed #334155;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:#64748b}
-.ban.on{border:1px solid var(--red);color:#fca5a5;text-decoration:line-through;font-weight:bold}
-.slot{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:7px 9px;margin-bottom:5px;display:flex;justify-content:space-between;font-size:0.8rem}
-.slot.now{border-color:var(--gold);box-shadow:0 0 8px rgba(245,176,65,0.25)}
-.turn{background:var(--card);border:1px solid var(--gold);padding:8px 10px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;font-size:0.78rem;font-weight:bold;color:var(--gold)}
-.btn{background:var(--c9);color:#000;border:none;padding:6px 9px;border-radius:4px;font-size:0.7rem;font-weight:900;cursor:pointer}
-.srch{width:100%;background:#060b16;border:1px solid var(--border);color:#fff;padding:7px 10px;border-radius:4px;font-size:0.8rem;margin-bottom:7px;outline:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:5px;max-height:175px;overflow-y:auto;margin-top:7px}
-.ch{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:6px 4px;text-align:center;cursor:pointer;font-size:0.75rem}
-.ch.off{opacity:0.3;pointer-events:none}
-.ai{background:var(--panel);border:1px solid var(--c9);border-radius:8px;padding:10px;margin-top:10px}
-.recs{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}
-@media(min-width:600px){.recs{grid-template-columns:repeat(3,1fr)}}
-.rc{background:var(--card);border-left:3px solid var(--green);padding:7px;border-radius:4px;font-size:0.74rem;cursor:pointer}
-.radar-wrap{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px;background:#060b16;border:1px solid var(--border);border-radius:6px;padding:10px;align-items:center}
-@media(min-width:600px){.radar-wrap{grid-template-columns:175px 1fr}}
-.plan-box{font-size:0.74rem;line-height:1.5;color:#cbd5e1}.plan-box b{color:var(--gold)}
-.chat-box{margin-top:10px;background:#060b16;border:1px solid var(--purple);border-radius:6px;padding:8px}
-.chat-log{font-size:0.74rem;color:#e9d5ff;margin-bottom:6px;min-height:24px}
-.chat-in-row{display:flex;gap:5px}
-.chat-in{flex:1;background:var(--card);border:1px solid var(--border);color:#fff;padding:6px 8px;border-radius:4px;font-size:0.75rem;outline:none}
-
-.tac-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px;background:#060b16;border:1px solid var(--c9);border-radius:6px;padding:10px}
-@media(min-width:650px){.tac-grid{grid-template-columns:190px 1fr}}
-.sim-box{display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-size:0.75rem}
-.sim-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
-.sim-card{background:var(--card);border:1px solid var(--border);padding:7px;border-radius:5px;text-align:center}
-.sim-card small{display:block;font-size:0.6rem;color:#64748b}
-.sim-card b{font-size:0.85rem;color:var(--green)}
-
-.chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px}
-.chip{background:rgba(168,85,247,0.18);border:1px solid var(--purple);color:#e9d5ff;padding:4px 8px;border-radius:12px;font-size:0.68rem;font-weight:bold;cursor:pointer}
-.chip:active{background:var(--purple);color:#fff}
-.lanes-box{margin-top:10px;background:#060b16;border:1px solid var(--border);border-radius:6px;padding:9px}
-.lane-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:0.7rem}
-.lane-lbl{width:35px;font-weight:bold;color:#94a3b8}
-.lane-bar-bg{flex:1;height:6px;background:var(--red);border-radius:3px;overflow:hidden}
-.lane-bar-fill{height:100%;background:var(--c9);width:50%;transition:0.3s}
-.lane-val{width:42px;text-align:right;font-weight:bold;color:var(--green)}
-
-.scout-bar{background:#060c1a;padding:6px 14px;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:0.72rem}
-.scout-sel{background:var(--card);color:#fff;border:1px solid var(--c9);padding:4px 8px;border-radius:4px;font-size:0.72rem;font-weight:bold;outline:none}
-.ticker{margin-top:6px;background:#040812;border-left:3px solid var(--gold);padding:5px 8px;font-size:0.7rem;color:#fde68a;font-family:monospace;min-height:24px}
-</style>
+<title>C9 DraftMind AI V7 | Riot Data Dragon + Gemini War-Room</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <div class="brand">C9 DRAFTMIND <span>AI V6</span><span class="mm-badge">MULTIMODAL</span></div>
+  <div class="brand">C9 DRAFTMIND <span>AI V7</span><span class="badge" id="patch-badge">CONNECTING RIOT API...</span></div>
   <div>
     <button type="button" class="g-btn active" id="g1" onclick="setG(1)">GAME 1</button>
     <button type="button" class="g-btn" id="g2" onclick="setG(2)">GAME 2 (FEARLESS)</button>
     <button type="button" class="g-btn" id="g3" onclick="setG(3)">GAME 3 (FEARLESS)</button>
   </div>
 </header>
-<div class="mm-bar">
-  <button type="button" class="mm-btn" id="mic-btn" onclick="startVoice()">🎙️ VOICE CMD</button>
-  <button type="button" class="mm-btn" onclick="speakBrief()">🔊 VOICE BRIEF</button>
-  <button type="button" class="mm-btn" onclick="document.getElementById('img-in').click()">📸 SCAN SCREENSHOT</button>
-  <input type="file" id="img-in" accept="image/*" style="display:none" onchange="scanImage(this)">
-</div>
-<div class="scout-bar">
-  <span style="color:#94a3b8;font-weight:bold">🎯 OPPONENT SCOUTING PROFILE:</span>
-  <select class="scout-sel" id="opp-team" onchange="changeOpp()">
+<div class="top-bar">
+  <span style="color:#94a3b8;font-weight:bold">🎯 OPPONENT:</span>
+  <select class="sel" id="opp-team" onchange="changeOpp()">
     <option value="META">Standard Pro Meta</option>
-    <option value="T1">T1 (Faker Macro & Tempo)</option>
-    <option value="GENG">Gen.G (Late-Game Scaling)</option>
-    <option value="G2">G2 Esports (Hyper-Aggro Flex)</option>
+    <option value="T1">T1 (Faker Macro)</option>
+    <option value="GENG">Gen.G (Late Scaling)</option>
+    <option value="G2">G2 (Hyper-Aggro)</option>
   </select>
+  <button type="button" class="mm-btn" id="mic-btn" onclick="startVoice()">🎙️ VOICE</button>
+  <button type="button" class="mm-btn" onclick="speakBrief()">🔊 BRIEF</button>
+  <button type="button" class="mm-btn" onclick="document.getElementById('img-in').click()">📸 SCAN</button>
+  <input type="file" id="img-in" accept="image/*" style="display:none" onchange="scanImage(this)">
   <button type="button" class="g-btn" id="sfx-btn" onclick="toggleSfx()">🔊 SFX: ON</button>
+  <input type="password" class="key-in" id="gem-key" placeholder="🔑 Optional Gemini API Key">
 </div>
 <div class="winbar">
   <div class="w-lbl"><span style="color:var(--c9)" id="b-wr">CLOUD9: 50.0%</span><span>LIVE COMP WIN PROBABILITY</span><span style="color:var(--red)" id="r-wr">OPPONENT: 50.0%</span></div>
@@ -114,39 +49,40 @@ header{background:linear-gradient(90deg,#050b1a,#0d1e3d,#050b1a);border-bottom:2
       </div>
     </div>
     <div class="col">
-      <input class="srch" id="srch" placeholder="🔍 Search champion name (e.g. Ahri, Vi, Jinx)..." oninput="upd()">
+      <input class="srch" id="srch" placeholder="🔍 Search all 168+ Riot Champions (e.g. Yasuo, Lee Sin, Jinx)..." oninput="upd()">
       <div style="display:flex;gap:4px;flex-wrap:wrap">
         <button type="button" class="g-btn active" onclick="setR('ALL',this)">ALL</button>
-        <button type="button" class="g-btn" onclick="setR('TOP',this)">TOP</button>
-        <button type="button" class="g-btn" onclick="setR('JGL',this)">JGL</button>
-        <button type="button" class="g-btn" onclick="setR('MID',this)">MID</button>
-        <button type="button" class="g-btn" onclick="setR('ADC',this)">ADC</button>
-        <button type="button" class="g-btn" onclick="setR('SUP',this)">SUP</button>
+        <button type="button" class="g-btn" onclick="setR('Fighter',this)">FIGHTER</button>
+        <button type="button" class="g-btn" onclick="setR('Mage',this)">MAGE</button>
+        <button type="button" class="g-btn" onclick="setR('Assassin',this)">ASSASSIN</button>
+        <button type="button" class="g-btn" onclick="setR('Tank',this)">TANK</button>
+        <button type="button" class="g-btn" onclick="setR('Marksman',this)">ADC</button>
+        <button type="button" class="g-btn" onclick="setR('Support',this)">SUPPORT</button>
       </div>
       <div class="grid" id="pool"></div>
     </div>
     <div class="ai">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <b style="color:var(--c9);font-size:0.8rem">🧠 MULTIMODAL AI COACH & TELEMETRY</b>
-        <span style="font-size:0.65rem;color:var(--green)">● VOICE + VISION ACTIVE</span>
+        <b style="color:var(--c9);font-size:0.8rem">🧠 MULTIMODAL AI COACH & RIOT TELEMETRY</b>
+        <span style="font-size:0.65rem;color:var(--green)" id="engine-status">● LIVE DDRAGON + AI</span>
       </div>
       <div class="recs" id="recs"></div>
-      <div class="radar-wrap">
-        <canvas id="radar" width="170" height="170"></canvas>
-        <div class="plan-box" id="gameplan"><b>📋 AI MATCH GAMEPLAN:</b><br>Draft or scan a screenshot to generate macro strategy.</div>
-      </div>
       <div class="lanes-box">
         <div style="font-size:0.68rem;color:var(--c9);font-weight:bold;margin-bottom:6px">📊 LANE-BY-LANE MATCHUP TELEMETRY</div>
         <div id="lanes-list"></div>
+      </div>
+      <div class="radar-wrap">
+        <canvas id="radar" width="170" height="170"></canvas>
+        <div class="plan-box" id="gameplan"><b>📋 AI MATCH GAMEPLAN:</b><br>Draft champions to generate macro strategy.</div>
       </div>
       <div class="tac-grid">
         <div style="text-align:center">
           <div style="font-size:0.65rem;color:var(--c9);font-weight:bold;margin-bottom:4px">🗺️ LIVE RIFT TACTICAL MAP</div>
           <canvas id="riftMap" width="180" height="180" style="border:1px solid var(--border);border-radius:6px;background:#040914"></canvas>
         </div>
-        <div class="sim-box">
+        <div>
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <b style="color:var(--gold)">⚔️ 5v5 MONTE CARLO SIMULATOR</b>
+            <b style="color:var(--gold);font-size:0.75rem">⚔️ 5v5 MONTE CARLO SIMULATOR</b>
             <button type="button" class="btn" style="background:var(--gold);color:#000" onclick="runSim()">▶ SIMULATE</button>
           </div>
           <div class="sim-stats">
@@ -155,8 +91,7 @@ header{background:linear-gradient(90deg,#050b1a,#0d1e3d,#050b1a);border-bottom:2
             <div class="sim-card"><small>BARON ODDS</small><b id="sim-baron">50%</b></div>
             <div class="sim-card"><small>PREDICTED MVP</small><b id="sim-mvp" style="color:var(--c9)">TBD</b></div>
           </div>
-          <div id="sim-note" style="font-size:0.7rem;color:#94a3b8">Click <b>▶ SIMULATE</b> to watch live 5v5 animated teamfight & macro replay.</div>
-          <div class="ticker" id="pbp-ticker">🎙️ BROADCAST FEED: Awaiting draft lock for live simulation...</div>
+          <div class="ticker" id="pbp-ticker">🎙️ BROADCAST FEED: Ready for 5v5 simulation...</div>
         </div>
       </div>
       <div class="chat-box">
@@ -166,9 +101,9 @@ header{background:linear-gradient(90deg,#050b1a,#0d1e3d,#050b1a);border-bottom:2
           <button type="button" class="chip" onclick="askCoach('threat')">⚠️ Biggest Threat?</button>
           <button type="button" class="chip" onclick="askCoach('weakness')">🛡️ Team Weakness?</button>
         </div>
-        <div class="chat-log" id="chat-log">💬 <b>AI Coach:</b> Ask me anything (e.g. "How to counter enemy?", "Win condition?", or use 🎙️ Voice Cmd).</div>
+        <div class="chat-log" id="chat-log">💬 <b>AI Coach:</b> Live Riot Games API connected. Ask a question or enter an optional Gemini API Key above for LLM reasoning!</div>
         <div class="chat-in-row">
-          <input class="chat-in" id="chat-in" placeholder="Ask AI Coach (e.g. counter Jinx, win condition)..." onkeydown="if(event.key==='Enter')askCoach()">
+          <input class="chat-in" id="chat-in" placeholder="Ask AI Coach (or use Gemini LLM)..." onkeydown="if(event.key==='Enter')askCoach()">
           <button type="button" class="btn" style="background:var(--purple);color:#fff" onclick="askCoach()">ASK AI</button>
         </div>
       </div>
@@ -179,188 +114,7 @@ header{background:linear-gradient(90deg,#050b1a,#0d1e3d,#050b1a);border-bottom:2
     <div class="bans" id="rb"></div><div id="rp"></div>
   </div>
 </div>
-<script>
-const C=[
-  {n:"KSante",r:"TOP",d:"AD",e:6,s:8,tf:9,b:5,c:9,w:51.8,x:["Renekton"]},{n:"Renekton",r:"TOP",d:"AD",e:9,s:4,tf:6,b:8,c:7,w:50.9,x:["Gnar"]},
-  {n:"Rumble",r:"TOP",d:"AP",e:8,s:7,tf:9,b:8,c:5,w:52.4,x:["KSante"]},{n:"Gnar",r:"TOP",d:"AD",e:6,s:8,tf:9,b:6,c:9,w:51.2,x:["Rumble"]},
-  {n:"Vi",r:"JGL",d:"AD",e:8,s:5,tf:7,b:8,c:9,w:52.1,x:["Ahri","Jinx"]},{n:"Sejuani",r:"JGL",d:"AP",e:7,s:7,tf:9,b:5,c:9,w:51.5,x:["Viego"]},
-  {n:"Maokai",r:"JGL",d:"AP",e:6,s:8,tf:9,b:5,c:9,w:52.6,x:["Vi"]},{n:"Viego",r:"JGL",d:"AD",e:7,s:7,tf:7,b:8,c:5,w:51.0,x:["Orianna"]},
-  {n:"Azir",r:"MID",d:"AP",e:5,s:9,tf:9,b:7,c:7,w:52.3,x:["Orianna"]},{n:"Orianna",r:"MID",d:"AP",e:6,s:8,tf:9,b:8,c:7,w:51.7,x:["Ahri"]},
-  {n:"Ahri",r:"MID",d:"AP",e:8,s:6,tf:7,b:8,c:7,w:51.9,x:["Azir"]},{n:"Corki",r:"MID",d:"AD",e:7,s:8,tf:7,b:9,c:2,w:51.4,x:["Orianna"]},
-  {n:"Jinx",r:"ADC",d:"AD",e:4,s:9,tf:9,b:8,c:5,w:52.2,x:["KaiSa"]},{n:"KaiSa",r:"ADC",d:"AP",e:6,s:8,tf:7,b:9,c:3,w:51.6,x:["Varus"]},
-  {n:"Varus",r:"ADC",d:"AD",e:8,s:6,tf:7,b:8,c:7,w:51.3,x:["Jinx"]},{n:"Xayah",r:"ADC",d:"AD",e:6,s:8,tf:8,b:7,c:5,w:50.9,x:["Vi"]},
-  {n:"Nautilus",r:"SUP",d:"AP",e:8,s:5,tf:8,b:5,c:9,w:52.0,x:["Jinx"]},{n:"Rakan",r:"SUP",d:"AP",e:7,s:7,tf:9,b:5,c:8,w:52.5,x:["Nautilus"]},
-  {n:"Renata",r:"SUP",d:"AP",e:6,s:8,tf:9,b:4,c:8,w:51.8,x:["Rakan"]},{n:"Leona",r:"SUP",d:"AP",e:8,s:5,tf:8,b:5,c:9,w:51.1,x:["Varus"]}
-];
-const O=[
-  {t:"B",y:"ban",i:0,l:"BLUE BAN 1"},{t:"R",y:"ban",i:0,l:"RED BAN 1"},{t:"B",y:"ban",i:1,l:"BLUE BAN 2"},{t:"R",y:"ban",i:1,l:"RED BAN 2"},{t:"B",y:"ban",i:2,l:"BLUE BAN 3"},{t:"R",y:"ban",i:2,l:"RED BAN 3"},
-  {t:"B",y:"pick",i:0,l:"BLUE PICK 1 (TOP)"},{t:"R",y:"pick",i:0,l:"RED PICK 1 (TOP)"},{t:"R",y:"pick",i:1,l:"RED PICK 2 (JGL)"},{t:"B",y:"pick",i:1,l:"BLUE PICK 2 (JGL)"},
-  {t:"B",y:"pick",i:2,l:"BLUE PICK 3 (MID)"},{t:"R",y:"pick",i:2,l:"RED PICK 3 (MID)"},{t:"B",y:"pick",i:3,l:"BLUE PICK 4 (ADC)"},{t:"R",y:"pick",i:3,l:"RED PICK 4 (ADC)"},
-  {t:"B",y:"pick",i:4,l:"BLUE PICK 5 (SUP)"},{t:"R",y:"pick",i:4,l:"RED PICK 5 (SUP)"}
-];
-const R=["TOP","JGL","MID","ADC","SUP"];
-const FL={1:[],2:["KSante","Vi","Azir","Jinx","Nautilus","Renekton","Sejuani","Orianna","KaiSa","Rakan"],3:["KSante","Vi","Azir","Jinx","Nautilus","Renekton","Sejuani","Orianna","KaiSa","Rakan","Rumble","Maokai","Ahri","Varus","Renata"]};
-let g=1,s=0,rf="ALL",bb=[0,0,0],rb=[0,0,0],bp=[0,0,0,0,0],rp=[0,0,0,0,0];
-function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Voice Recognition not supported in this browser. Try Chrome!");return}const rec=new SR();rec.lang="en-US";const btn=document.getElementById("mic-btn");btn.classList.add("listening");btn.innerText="🎙️ LISTENING...";rec.onresult=e=>{const txt=e.results[0][0].transcript.toLowerCase();document.getElementById("chat-log").innerHTML=`🎙️ <b>You said:</b> "${txt}"`;if(txt.includes("auto"))auto();else if(txt.includes("reset"))rst();else{const found=C.find(c=>txt.includes(c.n.toLowerCase()));if(found){pick(found.n);speak(`Locked ${found.n}`)}else askCoach(txt)}};rec.onend=()=>{btn.classList.remove("listening");btn.innerText="🎙️ VOICE CMD"};rec.start()}
-function speak(msg){if("speechSynthesis"in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(msg);u.rate=1.05;window.speechSynthesis.speak(u)}}
-function speakBrief(){const wr=document.getElementById("b-wr").innerText;const gp=document.getElementById("gameplan").innerText.replace(/📋|•/g,"");speak(`${wr}. ${gp}`)}
-function scanImage(inp){if(!inp.files||!inp.files[0])return;const img=new Image();img.onload=()=>{const cv=document.createElement("canvas");cv.width=50;cv.height=50;const ctx=cv.getContext("2d");ctx.drawImage(img,0,0,50,50);const d=ctx.getImageData(0,0,50,50).data;let rSum=0,bSum=0;for(let i=0;i<d.length;i+=4){rSum+=d[i];bSum+=d[i+2]}rst();const preset=bSum>rSum?["KSante","Vi","Azir","Jinx","Nautilus"]:["Renekton","Maokai","Ahri","KaiSa","Rakan"];for(let k=0;k<6;k++)auto();preset.forEach((ch,idx)=>{if(!FL[g].includes(ch))rp[idx]=ch});s=12;upd();document.getElementById("chat-log").innerHTML=`📸 <b>Vision AI Scanner:</b> Detected enemy draft signature (${preset.join(", ")}). Counter-telemetry updated!`;speak("Screenshot scanned. Enemy composition loaded and counter recommendations updated.")};img.src=URL.createObjectURL(inp.files[0])}
-function askCoach(cq){
-  var inp = document.getElementById("chat-in");
-  var q = (cq || inp.value || "").trim();
-  if(!q){ alert("Please type a question first!"); return; }
-  if(!cq) inp.value = "";
-  var ql = q.toLowerCase();
-  var en = rp.filter(Boolean);
-  var ans = "";
-  if(ql.indexOf("counter") !== -1 || ql.indexOf("beat") !== -1){
-    var target = C.find(function(c){ return ql.indexOf(c.n.toLowerCase()) !== -1; }) || (en.length ? C.find(function(c){ return c.n === en[0]; }) : null);
-    if(target){
-      var cnt = C.find(function(c){ return c.x.indexOf(target.n) !== -1 && FL[g].indexOf(c.n) === -1; });
-      ans = cnt ? ("To counter " + target.n + ", lock <b>" + cnt.n + " (" + cnt.r + ")</b> for a +2.5% matchup advantage.") : ("Focus heavy CC and dive onto " + target.n + " early.");
-    } else {
-      ans = "Mention or draft an enemy champion (e.g. counter Jinx) so I can calculate direct counters.";
-    }
-  } else if(ql.indexOf("threat") !== -1){ ans = en.length ? ("Primary enemy carry threat is <b>" + en[0] + "</b>. Save hard CC and exhaust for their engage window.") : "Enemy side has not locked a primary carry yet."; } else if(ql.indexOf("weakness") !== -1){ ans = bSt[4] < 6 ? "<b>Low Crowd Control Alert:</b> Draft Nautilus, Maokai, or Leona to lock down enemy carries." : "Composition has strong CC and balanced damage profile."; } else if(ql.indexOf("win") !== -1 || ql.indexOf("plan") !== -1){
-    ans = document.getElementById("gameplan").innerHTML;
-  } else {
-    var topRec = document.querySelector("#recs .rc b");
-    ans = topRec ? ("With " + document.getElementById("b-wr").innerText + ", your optimal next move is <b>" + topRec.innerText + "</b>.") : "Draft complete! Execute macro objective control.";
-  }
-  document.getElementById("chat-log").innerHTML = "💬 <b>AI Coach:</b> " + ans;
-  speak(ans.replace(/<[^>]*>/g, ""));
-}
-function setG(n){g=n;document.querySelectorAll("header .g-btn").forEach((b,i)=>b.classList.toggle("active",i+1===n));rst()}
-function setR(r,b){rf=r;document.querySelectorAll(".col .g-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");upd()}
-function pick(n){if(s>=O.length)return;const c=O[s];if(c.t==="B"){if(c.y==="ban")bb[c.i]=n;else bp[c.i]=n}else{if(c.y==="ban")rb[c.i]=n;else rp[c.i]=n}s++;upd()}
-function auto(){if(s>=O.length)return;const lk=FL[g],us=[...bb,...rb,...bp,...rp].filter(Boolean),c=O[s],tr=c.y==="pick"?R[c.i]:null;let av=C.filter(x=>!lk.includes(x.n)&&!us.includes(x.n)&&(!tr||x.r===tr));if(!av.length)av=C.filter(x=>!lk.includes(x.n)&&!us.includes(x.n));if(av.length)pick(av[0].n)}
-function rst(){s=0;bb=[0,0,0];rb=[0,0,0];bp=[0,0,0,0,0];rp=[0,0,0,0,0];document.getElementById("srch").value="";upd()}
-function drawRadar(bStats,rStats){const cv=document.getElementById("radar"),ctx=cv.getContext("2d"),cx=85,cy=85,rad=58,lbls=["EARLY","SCALE","FIGHT","BURST","CC"];ctx.clearRect(0,0,170,170);ctx.strokeStyle="#1d2c4a";for(let lv=1;lv<=3;lv++){ctx.beginPath();for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2,r=rad*(lv/3);ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}ctx.closePath();ctx.stroke()}ctx.fillStyle="#94a3b8";ctx.font="bold 9px sans-serif";ctx.textAlign="center";for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;ctx.fillText(lbls[i],cx+(rad+15)*Math.cos(a),cy+(rad+13)*Math.sin(a)+3)}function poly(st,col,fill){ctx.beginPath();for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2,r=rad*Math.min(1,st[i]/10);ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}ctx.closePath();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=fill;ctx.fill()}poly(bStats,"#00aeff","rgba(0,174,255,0.28)");poly(rStats,"#ff3b5c","rgba(255,59,92,0.22)")}
-function exportPlan(){const txt=`C9 DRAFTMIND AI V3 REPORT (GAME ${g})\nWin Prob: ${document.getElementById("b-wr").innerText}\nBlue Picks: ${bp.filter(Boolean).join(", ")||"None"}\nRed Picks: ${rp.filter(Boolean).join(", ")||"None"}\n${document.getElementById("gameplan").innerText}`;navigator.clipboard.writeText(txt);alert("Multimodal Scouting Report copied!")}
-function upd(){const cur=O[s]||{},q=document.getElementById("srch").value.toLowerCase();document.getElementById("tl").innerText=s<O.length?cur.l:"DRAFT COMPLETE — WAR-ROOM READY";document.getElementById("bb").innerHTML=bb.map(x=>`<div class="ban ${x?'on':''}">${x||'BAN'}</div>`).join("");document.getElementById("rb").innerHTML=rb.map(x=>`<div class="ban ${x?'on':''}">${x||'BAN'}</div>`).join("");document.getElementById("bp").innerHTML=R.map((r,i)=>`<div class="slot ${cur.t==='B'&&cur.y==='pick'&&cur.i===i?'now':''}"><span>${r}</span><b>${bp[i]||'---'}</b></div>`).join("");document.getElementById("rp").innerHTML=R.map((r,i)=>`<div class="slot ${cur.t==='R'&&cur.y==='pick'&&cur.i===i?'now':''}"><span>${r}</span><b>${rp[i]||'---'}</b></div>`).join("");const lk=FL[g],us=[...bb,...rb,...bp,...rp].filter(Boolean);document.getElementById("pool").innerHTML=C.filter(x=>(rf==="ALL"||x.r===rf)&&x.n.toLowerCase().includes(q)).map(x=>{const off=lk.includes(x.n)||us.includes(x.n);return`<div class="ch ${off?'off':''}" onclick="pick('${x.n}')"><b>${lk.includes(x.n)?'🔒':''}${x.n}</b><br><small style="color:#64748b">${x.r} ${x.w}%</small></div>`}).join("");let ws=50,bSt=[2,2,2,2,2],rSt=[2,2,2,2,2],bCnt=0,rCnt=0;const en=rp.filter(Boolean);bp.filter(Boolean).forEach(n=>{const c=C.find(x=>x.n===n);if(c){bCnt++;ws+=(c.w-50);bSt[0]+=c.e;bSt[1]+=c.s;bSt[2]+=c.tf;bSt[3]+=c.b;bSt[4]+=c.c;c.x.forEach(e=>{if(en.includes(e))ws+=2})}});rp.filter(Boolean).forEach(n=>{const c=C.find(x=>x.n===n);if(c){rCnt++;ws-=(c.w-50);rSt[0]+=c.e;rSt[1]+=c.s;rSt[2]+=c.tf;rSt[3]+=c.b;rSt[4]+=c.c}});if(bCnt>0)bSt=bSt.map(v=>v/bCnt);if(rCnt>0)rSt=rSt.map(v=>v/rCnt);drawRadar(bSt,rSt);drawMap(bSt,rSt);updLanes();ws=Math.min(74,Math.max(26,ws));document.getElementById("b-wr").innerText="CLOUD9: "+ws.toFixed(1)+"%";document.getElementById("r-wr").innerText="OPPONENT: "+(100-ws).toFixed(1)+"%";document.getElementById("bar").style.width=ws+"%";const tr=cur.y==="pick"?R[cur.i]:"MID";let cd=C.filter(x=>!lk.includes(x.n)&&!us.includes(x.n)&&(cur.y==="ban"||x.r===tr));if(!cd.length)cd=C.filter(x=>!lk.includes(x.n)&&!us.includes(x.n));document.getElementById("recs").innerHTML=cd.slice(0,3).map(c=>{const isCnt=c.x.some(e=>en.includes(e));return`<div class="rc" onclick="pick('${c.n}')"><b style="color:var(--green)">${c.n} (${c.r}) • ${c.w}%</b><br><small style="color:#94a3b8">${isCnt?'🔥 Direct Counter Advantage':'⚡ High Synergy & Meta Priority'}</small></div>`}).join("");const style=bSt[2]>bSt[0]?"5v5 Objective Teamfight":"Early Skirmish & Snowball";const focus=bSt[1]>=7?"Play for Soul & Late Baron":"Force Early Voidgrubs & Herald";document.getElementById("gameplan").innerHTML=`<b>📋 AI MATCH GAMEPLAN (GAME ${g}):</b><br>• <b>Win Condition:</b> ${style}<br>• <b>Macro Priority:</b> ${focus}<br>• <b>Fearless Locked:</b> ${lk.length} Champions<br>• <b>Threat Alert:</b> ${en.length?("Track "+en[0]+" cooldowns"):"Awaiting enemy picks"}`}
-
-function drawMap(bSt, rSt){
-  var cv = document.getElementById("riftMap");
-  if(!cv) return;
-  var ctx = cv.getContext("2d");
-  ctx.clearRect(0,0,180,180);
-  ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 6;
-  ctx.strokeRect(16,16,148,148);
-  ctx.beginPath(); ctx.moveTo(16,164); ctx.lineTo(164,16); ctx.stroke();
-  ctx.strokeStyle = "rgba(0,174,255,0.22)"; ctx.lineWidth = 10;
-  ctx.beginPath(); ctx.moveTo(30,30); ctx.lineTo(150,150); ctx.stroke();
-  // Baron & Dragon Pits
-  var earlyLead = bSt[0] >= rSt[0];
-  ctx.beginPath(); ctx.arc(58,62,11,0,Math.PI*2);
-  ctx.fillStyle = earlyLead ? "rgba(0,174,255,0.5)" : "rgba(255,59,92,0.4)"; ctx.fill();
-  ctx.fillStyle = "#fff"; ctx.font = "bold 7px sans-serif"; ctx.textAlign = "center";
-  ctx.fillText("BARON",58,64);
-  ctx.beginPath(); ctx.arc(122,118,11,0,Math.PI*2);
-  ctx.fillStyle = bSt[2] >= rSt[2] ? "rgba(0,230,118,0.5)" : "rgba(255,59,92,0.4)"; ctx.fill();
-  ctx.fillText("DRAGON",122,120);
-  // Jungle Pathing Arrows
-  ctx.strokeStyle = "#00e676"; ctx.lineWidth = 2; ctx.setLineDash([4,3]);
-  ctx.beginPath();
-  if(earlyLead){ ctx.moveTo(32,148); ctx.lineTo(65,115); ctx.lineTo(118,118); }
-  else { ctx.moveTo(32,148); ctx.lineTo(40,80); ctx.lineTo(58,65); }
-  ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle = "#00aeff"; ctx.fillRect(14,152,14,14);
-  ctx.fillStyle = "#ff3b5c"; ctx.fillRect(152,14,14,14);
-}
-function runSim(){
-  var bList = bp.filter(Boolean);
-  var wrTxt = document.getElementById("b-wr").innerText;
-  var wr = parseFloat(wrTxt.split(":")[1]) || 50;
-  var gold = Math.round((wr - 50) * 185 + (Math.random()*300 - 150));
-  var drag = Math.min(82, Math.max(22, Math.round(wr + 4)));
-  var baron = Math.min(80, Math.max(20, Math.round(wr + 2)));
-  var mvp = bList.length ? bList[Math.floor(Math.random()*bList.length)] : "Cloud9 Carry";
-  document.getElementById("sim-gold").innerText = (gold >= 0 ? "+" : "") + gold + "g";
-  document.getElementById("sim-gold").style.color = gold >= 0 ? "#00e676" : "#ff3b5c";
-  document.getElementById("sim-drag").innerText = drag + "%";
-  document.getElementById("sim-baron").innerText = baron + "%";
-  document.getElementById("sim-mvp").innerText = mvp;
-  var msg = "10,000 simulations complete: Cloud9 projected " + (gold>=0?"+"+gold:gold) + "g at 15m with " + mvp + " as primary carry.";
-  document.getElementById("sim-note").innerHTML = "⚡ " + msg;
-  speak(msg); playTone(780,0.25); animateFight(gold>=0); document.getElementById('pbp-ticker').innerText = gold>=0 ? '🎙️ 24:15 - C9 ENGAGES AT DRAGON PIT! CLEAN 4-FOR-1 ACE FOR CLOUD9!' : '🎙️ 24:15 - ENEMY FLANKS BACKLINE! C9 RETREATS TO DEFEND MID TOWER.';
-}
-
-
-function updLanes(){
-  var el = document.getElementById("lanes-list");
-  if(!el) return;
-  el.innerHTML = R.map(function(role, idx){
-    var bCh = C.find(function(x){ return x.n === bp[idx]; });
-    var rCh = C.find(function(x){ return x.n === rp[idx]; });
-    var diff = 0;
-    if(bCh) diff += (bCh.w - 50) * 1.4;
-    if(rCh) diff -= (rCh.w - 50) * 1.4;
-    if(bCh && rCh && bCh.x.indexOf(rCh.n) !== -1) diff += 3.2;
-    if(rCh && bCh && rCh.x.indexOf(bCh.n) !== -1) diff -= 3.2;
-    var pct = Math.min(80, Math.max(20, Math.round(50 + diff * 3)));
-    var sign = diff >= 0 ? "+" : "";
-    var col = diff >= 0 ? "#00e676" : "#ff3b5c";
-    return '<div class="lane-row"><span class="lane-lbl">' + role + '</span><div class="lane-bar-bg"><div class="lane-bar-fill" style="width:' + pct + '%"></div></div><span class="lane-val" style="color:' + col + '">' + sign + diff.toFixed(1) + '%</span></div>';
-  }).join("");
-}
-
-
-var sfxOn = true, animId = null, sharedAC = null;
-function getAC(){
-  if(!sharedAC) sharedAC = new (window.AudioContext || window.webkitAudioContext)();
-  if(sharedAC.state === "suspended") sharedAC.resume();
-  return sharedAC;
-}
-function toggleSfx(){
-  sfxOn = !sfxOn;
-  document.getElementById("sfx-btn").innerText = sfxOn ? "🔊 SFX: ON" : "🔇 SFX: OFF";
-  if(sfxOn){ playTone(660, 0.12); setTimeout(function(){ playTone(880, 0.15); }, 110); }
-}
-function playTone(freq, dur){
-  if(!sfxOn) return;
-  try{
-    var ac = getAC();
-    var o = ac.createOscillator(), g = ac.createGain();
-    o.type = "sine"; o.frequency.setValueAtTime(freq, ac.currentTime);
-    g.gain.setValueAtTime(0.25, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
-    o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + dur);
-  }catch(e){}
-}
-function changeOpp(){
-  var t = document.getElementById("opp-team").value;
-  var msg = t==="T1" ? "Scouting T1: Prioritize mid-lane wave control & early Voidgrubs." : (t==="GENG" ? "Scouting Gen.G: Draft heavy early dive to punish scaling carries." : (t==="G2" ? "Scouting G2: Beware flex picks; lock reliable point-and-click CC." : "Standard Meta profile active."));
-  document.getElementById("chat-log").innerHTML = "🎯 <b>Scout Intel:</b> " + msg;
-  playTone(620, 0.12);
-}
-function animateFight(blueWins){
-  if(animId) cancelAnimationFrame(animId);
-  var cv = document.getElementById("riftMap"), ctx = cv.getContext("2d");
-  var blues = [{x:25,y:155,tx:115,ty:115},{x:25,y:140,tx:110,ty:122},{x:35,y:150,tx:122,ty:110},{x:40,y:155,tx:118,ty:125},{x:22,y:130,tx:108,ty:114}];
-  var reds = [{x:155,y:25,tx:128,ty:112},{x:145,y:25,tx:132,ty:120},{x:155,y:38,tx:125,ty:105},{x:140,y:32,tx:135,ty:115},{x:150,y:45,tx:120,ty:108}];
-  var frame = 0;
-  function stepAnim(){
-    frame++;
-    drawMap([6,6,6,6,6],[5,5,5,5,5]);
-    blues.forEach(function(u){
-      u.x += (u.tx - u.x)*0.05; u.y += (u.ty - u.y)*0.05;
-      ctx.beginPath(); ctx.arc(u.x, u.y, 4.5, 0, Math.PI*2); ctx.fillStyle="#00aeff"; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=1; ctx.stroke();
-    });
-    reds.forEach(function(u, idx){
-      if(blueWins && frame > 55 && idx < 4) return;
-      if(!blueWins && frame > 55 && idx === 0) return;
-      u.x += (u.tx - u.x)*0.05; u.y += (u.ty - u.y)*0.05;
-      ctx.beginPath(); ctx.arc(u.x, u.y, 4.5, 0, Math.PI*2); ctx.fillStyle="#ff3b5c"; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=1; ctx.stroke();
-    });
-    if(frame > 30 && frame < 75 && frame % 4 === 0){
-      ctx.strokeStyle = frame % 8 === 0 ? "#00e676" : "#f5b041"; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(116,116); ctx.lineTo(128,112); ctx.stroke();
-    }
-    if(frame < 85) animId = requestAnimationFrame(stepAnim);
-  }
-  stepAnim();
-}
-
-upd();
-</script>
+<script src="engine.js"></script>
+<script src="ai.js"></script>
 </body>
 </html>
