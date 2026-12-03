@@ -1,5 +1,5 @@
 
-let wrHistory =;
+let wrHistory = [50];
 function toggleStage(){
   document.body.classList.toggle("stage-mode");
   const on = document.body.classList.contains("stage-mode");
@@ -172,7 +172,7 @@ function upd(){
   if(bCnt>0) bSt=bSt.map(v=>v/bCnt); if(rCnt>0) rSt=rSt.map(v=>v/rCnt);
   drawRadar(bSt,rSt); drawMap(bSt,rSt);
   ws = Math.min(74, Math.max(26, ws));
-  if(s === 0) wrHistory =; else if(wrHistory.length <= s) wrHistory.push(Number(ws.toFixed(1)));
+  if(s === 0) wrHistory = [50]; else if(wrHistory.length <= s) wrHistory.push(Number(ws.toFixed(1)));
   drawSwing();
   const bChs = bp.filter(Boolean).map(getCh).filter(Boolean);
   let syn = 50 + bChs.length * 6;
