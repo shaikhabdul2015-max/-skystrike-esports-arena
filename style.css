@@ -72,3 +72,5 @@ body.stage-mode header { background: linear-gradient(90deg, #001f3f, #00aeff, #3
 .cam-modal.open{display:block}
 video{width:100%;max-width:300px;border-radius:6px;border:1px solid var(--purple);background:#000}
 .mm-btn.live-call{background:linear-gradient(135deg,#065f46,#047857);border-color:var(--green);color:#fff;animation:pulse 1s infinite alternate}
+
+.chat-box{display:block !important;visibility:visible !important;opacity:1 !important}

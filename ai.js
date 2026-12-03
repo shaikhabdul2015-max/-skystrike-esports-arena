@@ -20,11 +20,17 @@ async function toggleCam(){
     if(camStream){ camStream.getTracks().forEach(t => t.stop()); camStream = null; }
   } else {
     try{
-      camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("NoWebRTC");
+      try{
+        camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+      }catch(err){
+        camStream = await navigator.mediaDevices.getUserMedia({ video: true });
+      }
       vid.srcObject = camStream;
       box.classList.add("open");
     }catch(e){
-      alert("Camera permission needed or unavailable. You can also use 📸 UPLOAD.");
+      var nc = document.getElementById("native-cam");
+      if(nc) nc.click();
     }
   }
 }

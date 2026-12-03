@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>C9 DraftMind AI V7 | Riot Data Dragon + Gemini War-Room</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
 <header>
@@ -28,7 +28,7 @@
   <button type="button" class="mm-btn" onclick="speakBrief()">🔊 BRIEF</button>
   <button type="button" class="mm-btn" onclick="document.getElementById('img-in').click()">📸 UPLOAD</button>
   <button type="button" class="mm-btn" onclick="toggleCam()">📷 LIVE CAM</button>
-  <input type="file" id="img-in" accept="image/*" style="display:none" onchange="scanImage(this)">
+  <input type="file" id="img-in"><input type="file" id="native-cam" accept="image/*" capture="environment" style="display:none" onchange="scanImage(this)" accept="image/*" style="display:none" onchange="scanImage(this)">
   <button type="button" class="g-btn" id="sfx-btn" onclick="toggleSfx()">🔊 SFX: ON</button>
   <button type="button" class="mm-btn" id="stage-btn" onclick="toggleStage()">📺 STAGE VIEW</button>
   <input type="password" class="key-in" id="gem-key" placeholder="🔑 Optional Gemini API Key">
@@ -135,7 +135,7 @@
     <div class="bans" id="rb"></div><div id="rp"></div>
   </div>
 </div>
-<script src="engine.js?v=29"></script>
-<script src="ai.js?v=29"></script>
+<script src="engine.js?v=30"></script>
+<script src="ai.js?v=30"></script>
 </body>
 </html>
