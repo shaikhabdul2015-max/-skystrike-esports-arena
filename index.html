@@ -305,15 +305,24 @@ function updLanes(){
 }
 
 
-var sfxOn = true, animId = null;
-function toggleSfx(){ sfxOn = !sfxOn; document.getElementById("sfx-btn").innerText = sfxOn ? "🔊 SFX: ON" : "🔇 SFX: OFF"; }
+var sfxOn = true, animId = null, sharedAC = null;
+function getAC(){
+  if(!sharedAC) sharedAC = new (window.AudioContext || window.webkitAudioContext)();
+  if(sharedAC.state === "suspended") sharedAC.resume();
+  return sharedAC;
+}
+function toggleSfx(){
+  sfxOn = !sfxOn;
+  document.getElementById("sfx-btn").innerText = sfxOn ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+  if(sfxOn){ playTone(660, 0.12); setTimeout(function(){ playTone(880, 0.15); }, 110); }
+}
 function playTone(freq, dur){
   if(!sfxOn) return;
   try{
-    var ac = new (window.AudioContext || window.webkitAudioContext)();
+    var ac = getAC();
     var o = ac.createOscillator(), g = ac.createGain();
-    o.type = "triangle"; o.frequency.setValueAtTime(freq, ac.currentTime);
-    g.gain.setValueAtTime(0.08, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+    o.type = "sine"; o.frequency.setValueAtTime(freq, ac.currentTime);
+    g.gain.setValueAtTime(0.25, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
     o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + dur);
   }catch(e){}
 }
