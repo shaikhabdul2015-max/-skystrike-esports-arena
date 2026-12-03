@@ -127,14 +127,14 @@ function drawMap(bSt, rSt){
 function upd(){
   const cur = O[s]||{}, q = document.getElementById("srch").value.toLowerCase();
   document.getElementById("tl").innerText = s<O.length ? cur.l : "DRAFT COMPLETE — WAR-ROOM READY";
-  document.getElementById("bb").innerHTML = bb.map(id=>{ const c=getCh(id); return `<div class="ban ${c?'on':''}">${c?`<img src="${c.img}">`:'BAN'}</div>`; }).join("");
-  document.getElementById("rb").innerHTML = rb.map(id=>{ const c=getCh(id); return `<div class="ban ${c?'on':''}">${c?`<img src="${c.img}">`:'BAN'}</div>`; }).join("");
-  document.getElementById("bp").innerHTML = R.map((r,i)=>{ const c=getCh(bp[i]); const act=cur.t==='B'&&cur.y==='pick'&&cur.i===i; return `<div class="slot ${act?'now':''}"><div class="slot-info">${c?`<img src="${c.img}">`:''}<span>${r}</span></div><b>${c?c.n:'---'}</b></div>`; }).join("");
-  document.getElementById("rp").innerHTML = R.map((r,i)=>{ const c=getCh(rp[i]); const act=cur.t==='R'&&cur.y==='pick'&&cur.i===i; return `<div class="slot ${act?'now':''}"><div class="slot-info">${c?`<img src="${c.img}">`:''}<span>${r}</span></div><b>${c?c.n:'---'}</b></div>`; }).join("");
+  document.getElementById("bb").innerHTML = bb.map(id=>{ const c=getCh(id); return `<div class="ban ${c?'on':''}">${c?`<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;background:#0f172a;border:1px solid #00aeff;color:#00aeff;font-size:9px;font-weight:bold">${c.n.slice(0,2).toUpperCase()}</span>`:'BAN'}</div>`; }).join("");
+  document.getElementById("rb").innerHTML = rb.map(id=>{ const c=getCh(id); return `<div class="ban ${c?'on':''}">${c?`<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;background:#0f172a;border:1px solid #00aeff;color:#00aeff;font-size:9px;font-weight:bold">${c.n.slice(0,2).toUpperCase()}</span>`:'BAN'}</div>`; }).join("");
+  document.getElementById("bp").innerHTML = R.map((r,i)=>{ const c=getCh(bp[i]); const act=cur.t==='B'&&cur.y==='pick'&&cur.i===i; return `<div class="slot ${act?'now':''}"><div class="slot-info">${c?`<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;background:#0f172a;border:1px solid #00aeff;color:#00aeff;font-size:9px;font-weight:bold">${c.n.slice(0,2).toUpperCase()}</span>`:''}<span>${r}</span></div><b>${c?c.n:'---'}</b></div>`; }).join("");
+  document.getElementById("rp").innerHTML = R.map((r,i)=>{ const c=getCh(rp[i]); const act=cur.t==='R'&&cur.y==='pick'&&cur.i===i; return `<div class="slot ${act?'now':''}"><div class="slot-info">${c?`<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;background:#0f172a;border:1px solid #00aeff;color:#00aeff;font-size:9px;font-weight:bold">${c.n.slice(0,2).toUpperCase()}</span>`:''}<span>${r}</span></div><b>${c?c.n:'---'}</b></div>`; }).join("");
   const lk = FL[g], us = [...bb,...rb,...bp,...rp].filter(Boolean);
   document.getElementById("pool").innerHTML = C.filter(x => (rf==="ALL" || x.tags.includes(rf)) && x.n.toLowerCase().includes(q)).map(x => {
     const isFl = lk.includes(x.id), off = isFl || us.includes(x.id);
-    return `<div class="ch ${off?'off':''}" onclick="pick('${x.id}')"><img src="${x.img}"><b>${isFl?'🔒':''}${x.n}</b><br><small style="color:#64748b">${x.w}%</small></div>`;
+    return `<div class="ch ${off?'off':''}" onclick="pick('${x.id}')"><div style="width:38px;height:38px;margin:0 auto 4px;border-radius:6px;background:#0f172a;border:1px solid #00aeff;color:#00aeff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px">${x.n.slice(0,2).toUpperCase()}</div><b>${isFl?'🔒':''}${x.n}</b><br><small style="color:#64748b">${x.w}%</small></div>`;
   }).join("");
   let ws=50, bSt=[2,2,2,2,2], rSt=[2,2,2,2,2], bCnt=0, rCnt=0;
   bp.filter(Boolean).forEach(id=>{ const c=getCh(id); if(c){ bCnt++; ws+=(c.w-50); bSt[0]+=c.e; bSt[1]+=c.s; bSt[2]+=c.tf; bSt[3]+=c.b; bSt[4]+=c.c; }});
@@ -152,7 +152,7 @@ function upd(){
     return `<div class="lane-row"><span class="lane-lbl">${role}</span><div class="lane-bar-bg"><div class="lane-bar-fill" style="width:${pct}%"></div></div><span class="lane-val" style="color:${diff>=0?'#00e676':'#ff3b5c'}">${diff>=0?'+':''}${diff.toFixed(1)}%</span></div>`;
   }).join("");
   const cands = C.filter(x => !lk.includes(x.id) && !us.includes(x.id)).sort((a,b)=>b.w-a.w).slice(0,3);
-  document.getElementById("recs").innerHTML = cands.map(c=>`<div class="rc" onclick="pick('${c.id}')"><img src="${c.img}"><div><b style="color:var(--green)">${c.n} • ${c.w}%</b><br><small style="color:#94a3b8">${c.tags.join("/")} Meta Priority</small></div></div>`).join("");
+  document.getElementById("recs").innerHTML = cands.map(c=>`<div class="rc" onclick="pick('${c.id}')"><span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;background:#0f172a;border:1px solid #00aeff;color:#00aeff;font-size:9px;font-weight:bold">${c.n.slice(0,2).toUpperCase()}</span><div><b style="color:var(--green)">${c.n} • ${c.w}%</b><br><small style="color:#94a3b8">${c.tags.join("/")} Meta Priority</small></div></div>`).join("");
   const style = bSt[2]>bSt[0] ? "5v5 Objective Teamfight" : "Early Skirmish & Tempo";
   document.getElementById("gameplan").innerHTML = `<b>📋 AI MATCH GAMEPLAN (GAME ${g} | PATCH ${PATCH}):</b><br>• <b>Win Condition:</b> ${style}<br>• <b>Fearless Locked:</b> ${lk.length} Champions<br>• <b>Active Pool:</b> ${C.length} Official Riot Champions`;
 }
