@@ -2,7 +2,7 @@
 
 **Built for Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 (Category 2: League of Legends Macro Scouting & Draft Management)**
 
-🌐 **Live Interactive App:** [https://github.io](https://github.io)
+🌐 **Live Interactive App:** https://github.com/shaikhabdul2015-max/-skystrike-esports-arena
 
 ## 🏗️ Modular Software Architecture
 - `index.html` — Semantic War-Room, Bo3 Series Scoreboard, 30s Shot-Clock & Stage Broadcast Overlay Interface
