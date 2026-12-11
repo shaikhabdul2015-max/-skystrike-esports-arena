@@ -2,7 +2,9 @@
 
 Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026** (Category 2: League of Legends Macro Scouting & Draft Management).
 
-🌐 **Live Interactive App:** [Launch C9 DraftMind AI V15](https://github.io)
+🌐 **Live Interactive App:** [Launch C9 DraftMind AI V15](https://shaikhabdul2015-max.github.io/-skystrike-esports-arena/)
+
+
 
 ---
 
@@ -11,7 +13,8 @@ Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026** (Category 2: Le
 ### Option 1: Run Directly in Browser (Local Setup)
 1. **Clone or Download** this repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/shaikhabdul2015-max/-skystrike-esports-arena.git
+
    ```
 2. Open the downloaded folder `-skystrike-esports-arena`.
 3. Double-click **`index.html`** to open it in any modern web browser (Chrome, Edge, or Firefox).
@@ -20,7 +23,8 @@ Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026** (Category 2: Le
 
 ### Option 2: Run via GitHub Pages (Live Demo)
 1. Visit the live deployment URL (once GitHub Pages is enabled under **Settings → Pages → Branch: `main`**):
-   `https://github.io`
+   https://shaikhabdul2015-max.github.io/-skystrike-esports-arena/
+
 2. Enter your **Google Gemini API Key** in the app settings to test all omnimodal features.
 
 ---
