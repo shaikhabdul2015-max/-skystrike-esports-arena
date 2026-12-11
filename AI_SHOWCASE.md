@@ -25,3 +25,4 @@ To build a complex, multi-engine web application (index.html, style.css, engine.
 • Higher Development Velocity: Integrating JetBrains tooling allowed a solo developer to ship an end-to-end omnimodal esports war-room with live GitHub Pages deployment ahead of schedule.
 ### ✅ JetBrains Qodana CI/CD Verification
 
+<img width="720" height="961" alt="Screenshot_20261211_224609_Chrome" src="https://github.com/user-attachments/assets/cbd75752-2a69-420f-b63a-67598056754b" />
