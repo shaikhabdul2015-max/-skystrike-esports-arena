@@ -23,3 +23,5 @@ To build a complex, multi-engine web application (index.html, style.css, engine.
 
 • Cleaner Production Code: Automated Qodana quality gates ensured our public repository remained clean, readable, and judge-ready.
 • Higher Development Velocity: Integrating JetBrains tooling allowed a solo developer to ship an end-to-end omnimodal esports war-room with live GitHub Pages deployment ahead of schedule.
+### ✅ JetBrains Qodana CI/CD Verification
+
