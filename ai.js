@@ -1,3 +1,25 @@
+function launchJudgeDemo() {
+  const chatLog = document.getElementById("chat-log");
+  const wrBox = document.getElementById("b-wr");
+  const synBox = document.getElementById("syn-score");
+
+  if (wrBox) wrBox.innerText = "68.4% (C9 Blue Advantage)";
+  if (synBox) synBox.innerText = "94/100 S-Tier Engage & Macro";
+
+  if (chatLog) {
+    chatLog.innerHTML = `
+      <b>⚡ Judge Demo Mode Active (Simulated C9 Pro Scouting):</b><br><br>
+      • <b>Draft Analysis:</b> Cloud9 holds a 68.4% win probability with strong early Voidgrub & Herald priority.<br>
+      • <b>Macro Strategy:</b> Path jungle top-to-bottom for 6:00 grubs, force mid prio, and set up deep river vision before Dragon spawn.<br>
+      • <b>Counter-Pick Alert:</b> Enemy lacks hard disengage — force 5v5 fights at objective choke points.<br><br>
+      <i>🎙️ Launching Dual-Coach AI Broadcast Debate...</i>
+    `;
+  }
+
+  if (typeof playPodcast === "function") {
+    playPodcast();
+  }
+}
 
 function playPodcast(){
   if(!("speechSynthesis" in window)) return;
