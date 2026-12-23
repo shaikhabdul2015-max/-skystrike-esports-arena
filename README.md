@@ -1,4 +1,11 @@
 # 🏆 C9 DraftMind AI V15 — Grand-Master Omnimodal Esports War-Room & Broadcast Suite
+## 📸 War-Room Interface Preview
+
+### Desktop War-Room & AI Scouting View
+![C9 DraftMind AI Desktop View](./Screenshot_20261223_185557_Chrome.jpg)
+
+### Mobile Responsive View
+![C9 DraftMind AI Mobile View](./Screenshot_20261223_185536_Chrome.jpg)
 
 > **Built for Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**  
 > **Category 2:** League of Legends Macro Scouting & Draft Management
