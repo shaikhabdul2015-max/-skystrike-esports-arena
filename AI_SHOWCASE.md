@@ -26,3 +26,44 @@ To build a complex, multi-engine web application (index.html, style.css, engine.
 ### ✅ JetBrains Qodana CI/CD Verification
 
 <img width="720" height="961" alt="Screenshot_20261211_224609_Chrome" src="https://github.com/user-attachments/assets/cbd75752-2a69-420f-b63a-67598056754b" />
+---
+
+## 🐛 Real Bugs Caught & Fixed During Mobile Development (Before vs. After)
+
+### 1. Broken Mobile Camera & Hidden `Ask AI` UI (V10)
+- **The Issue:** Stage View CSS accidentally hid our `Ask AI` chat box, and strict `facingMode: "environment"` constraints failed on mobile browsers.
+- **❌ Before (Broken Code):**
+```css
+body.stage-mode .chat-box { display: none !important; }
+```
+```javascript
+camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+```
+- **✅ After (Fixed Code with Multi-Tier Fallback):**
+```css
+.chat-box { display: block !important; visibility: visible !important; opacity: 1 !important; }
+```
+```javascript
+try {
+  camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+} catch (err) {
+  camStream = await navigator.mediaDevices.getUserMedia({ video: true });
+}
+```
+
+### 2. Cramped 7-Button Analyst Toolbar on Mobile (V12)
+- **What We Rejected & Why:** Packing 7 action buttons into a single horizontal flex row broke alignment on narrow mobile viewports.
+- **❌ Before (Cramped Single Row):**
+```html
+<div class="turn">
+  <button onclick="auto()">AI AUTO</button>
+  <button onclick="undoPick()">UNDO</button>
+  <button onclick="shareDraft()">SHARE URL</button>
+  <button onclick="runAutopsy()">AUTOPSY</button>
+</div>
+```
+- **✅ After (Balanced 3 + 4 CSS Grid):**
+```css
+.btn-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.btn-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+```
